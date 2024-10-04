@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="420.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AuthenticationController">
+   <children>
+      <AnchorPane fx:id="login_form" prefHeight="200.0" prefWidth="200.0" stylesheets="@../Styles/Login.css">
+         <children>
+            <AnchorPane layoutY="1.0" prefHeight="424.0" prefWidth="320.0" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <FontAwesomeIcon glyphName="BOOK" layoutX="110.0" layoutY="204.0" size="9em" text="" />
+                  <Label layoutX="91.0" layoutY="232.0" text="BookStore System">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="331.0" layoutY="1.0" prefHeight="424.0" prefWidth="320.0" style="-fx-background-color: dcdcdc;" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <Button fx:id="closeBtn" graphicTextGap="0.0" layoutX="278.0" layoutY="14.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/Login.css" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="4.0">
+                     <graphic>
+                        <FontAwesomeIcon glyphName="CLOSE" size="1.2em" text="" textAlignment="CENTER" />
+                     </graphic>
+                  </Button>
+                  <FontAwesomeIcon glyphName="USERS" layoutX="134.0" layoutY="84.0" size="4em" text="" />
+                  <Label alignment="CENTER" layoutX="120.0" layoutY="108.0" prefHeight="30.0" prefWidth="80.0" text="Sign In">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <FontAwesomeIcon glyphName="USER" layoutX="56.0" layoutY="177.0" size="1.4em" text="" />
+                  <TextField fx:id="login_username" layoutX="50.0" layoutY="156.0" prefHeight="32.0" prefWidth="220.0" promptText="Username" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="57.0" layoutY="244.0" size="1.5em" text="" />
+                  <PasswordField fx:id="login_password" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
+                  <TextField fx:id="login_showPassword" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <Hyperlink fx:id="login_forgotPassword" layoutX="175.0" layoutY="268.0" onAction="#switchForm" text="Forgot Password?" />
+                  <Button fx:id="login_btn" layoutX="120.0" layoutY="341.0" mnemonicParsing="false" onAction="#signIn" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Login">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Hyperlink fx:id="login_createAccount" layoutX="99.0" layoutY="372.0" onAction="#switchForm" styleClass="hyper-text" stylesheets="@../Styles/Login.css" text="Create a new account?" underline="true" />
+                  <CheckBox fx:id="login_selectShowPassword" layoutX="50.0" layoutY="272.0" mnemonicParsing="false" onAction="#showPassword" text="Show Password" />
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="signUp_form" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <AnchorPane layoutY="1.0" prefHeight="424.0" prefWidth="320.0" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <FontAwesomeIcon glyphName="BOOK" layoutX="110.0" layoutY="204.0" size="9em" text="" />
+                  <Label layoutX="91.0" layoutY="232.0" text="BookStore System">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="331.0" layoutY="1.0" prefHeight="424.0" prefWidth="320.0" style="-fx-background-color: dcdcdc;" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <Button fx:id="closeBtn" graphicTextGap="0.0" layoutX="278.0" layoutY="14.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/Login.css" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="4.0">
+                     <graphic>
+                        <FontAwesomeIcon glyphName="CLOSE" size="1.2em" text="" textAlignment="CENTER" />
+                     </graphic>
+                  </Button>
+                  <FontAwesomeIcon glyphName="USER_PLUS" layoutX="137.0" layoutY="77.0" size="4em" text="" />
+                  <Label alignment="CENTER" layoutX="120.0" layoutY="94.0" prefHeight="30.0" prefWidth="80.0" text="Sign Up">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <FontAwesomeIcon glyphName="ENVELOPE" layoutX="54.0" layoutY="159.0" size="1.4em" />
+                  <TextField fx:id="signUp_email" layoutX="50.0" layoutY="138.0" prefHeight="32.0" prefWidth="220.0" promptText="Email Address" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="USER" layoutX="56.0" layoutY="201.0" size="1.4em" text="" />
+                  <TextField fx:id="signUp_username" layoutX="50.0" layoutY="180.0" prefHeight="32.0" prefWidth="220.0" promptText="Username" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="57.0" layoutY="244.0" size="1.5em" text="" />
+                  <PasswordField fx:id="signUp_password" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
+                  <FontAwesomeIcon glyphName="CHECK" layoutX="54.0" layoutY="286.0" size="1.4em" text="" />
+                  <PasswordField fx:id="signUp_confirmPassword" layoutX="50.0" layoutY="263.0" prefHeight="32.0" prefWidth="220.0" promptText="Confirm Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
+                  <Button fx:id="signUp_btn" layoutX="120.0" layoutY="340.0" mnemonicParsing="false" onAction="#signUp" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Register">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Hyperlink fx:id="signUp_haveAccount" layoutX="92.0" layoutY="386.0" onAction="#switchForm" text="Already have an account?" underline="true" />
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="forgotPassword_form" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <AnchorPane layoutY="1.0" prefHeight="424.0" prefWidth="320.0" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <FontAwesomeIcon glyphName="BOOK" layoutX="110.0" layoutY="204.0" size="9em" text="" />
+                  <Label layoutX="91.0" layoutY="232.0" text="BookStore System">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="331.0" layoutY="1.0" prefHeight="424.0" prefWidth="320.0" style="-fx-background-color: dcdcdc;" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <Button fx:id="closeBtn" graphicTextGap="0.0" layoutX="278.0" layoutY="14.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/Login.css" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="4.0">
+                     <graphic>
+                        <FontAwesomeIcon glyphName="CLOSE" size="1.2em" text="" textAlignment="CENTER" />
+                     </graphic>
+                  </Button>
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="148.0" layoutY="85.0" size="4em" />
+                  <Label alignment="CENTER" layoutX="83.0" layoutY="106.0" prefHeight="30.0" prefWidth="161.0" text="Forgot Password">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <FontAwesomeIcon glyphName="USER" layoutX="56.0" layoutY="177.0" size="1.4em" text="" />
+                  <TextField fx:id="forgotPassword_username" layoutX="50.0" layoutY="156.0" prefHeight="32.0" prefWidth="220.0" promptText="Username" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="ENVELOPE" layoutX="54.0" layoutY="242.0" size="1.4em" />
+                  <TextField fx:id="forgotPassword_email" layoutX="50.0" layoutY="220.0" prefHeight="32.0" prefWidth="220.0" promptText="Email" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <Button fx:id="forgotPassword_btn" layoutX="123.0" layoutY="288.0" mnemonicParsing="false" onAction="#forgotPassword" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Procced">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Hyperlink fx:id="forgotPassword_createAccount" layoutX="99.0" layoutY="372.0" onAction="#switchForm" styleClass="hyper-text" stylesheets="@../Styles/Login.css" text="Create a new account?" underline="true" />
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="newPassword_form" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <AnchorPane layoutY="1.0" prefHeight="424.0" prefWidth="320.0" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <FontAwesomeIcon glyphName="BOOK" layoutX="110.0" layoutY="204.0" size="9em" text="" />
+                  <Label layoutX="91.0" layoutY="232.0" text="BookStore System">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane layoutX="331.0" layoutY="1.0" prefHeight="424.0" prefWidth="320.0" style="-fx-background-color: dcdcdc;" styleClass="right-form" stylesheets="@../Styles/Login.css">
+               <children>
+                  <Button fx:id="closeBtn" graphicTextGap="0.0" layoutX="278.0" layoutY="14.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/Login.css" AnchorPane.rightAnchor="4.0" AnchorPane.topAnchor="4.0">
+                     <graphic>
+                        <FontAwesomeIcon glyphName="CLOSE" size="1.2em" text="" textAlignment="CENTER" />
+                     </graphic>
+                  </Button>
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="148.0" layoutY="85.0" size="4em" />
+                  <Label alignment="CENTER" layoutX="83.0" layoutY="106.0" prefHeight="30.0" prefWidth="161.0" text="New Password">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="56.0" layoutY="177.0" size="1.4em" />
+                  <PasswordField fx:id="newPassword_password" layoutX="50.0" layoutY="156.0" prefHeight="32.0" prefWidth="220.0" promptText="New Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
+                  <FontAwesomeIcon glyphName="CHECK" layoutX="54.0" layoutY="242.0" size="1.4em" />
+                  <PasswordField fx:id="newPassword_confirmPassword" layoutX="50.0" layoutY="221.0" prefHeight="32.0" prefWidth="220.0" promptText="Confirm Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
+                  <Button fx:id="newPassword_btn" layoutX="120.0" layoutY="312.0" mnemonicParsing="false" onAction="#saveNewPassword" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Save">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Hyperlink fx:id="newPassword_createAccount" layoutX="100.0" layoutY="372.0" onAction="#switchForm" styleClass="hyper-text" stylesheets="@../Styles/Login.css" text="Create a new account?" underline="true" />
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

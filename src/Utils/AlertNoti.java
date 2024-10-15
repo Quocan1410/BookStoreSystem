@@ -5,19 +5,19 @@ import javafx.scene.control.Alert.AlertType;
 
 public class AlertNoti {
 
-    public void showError(String message) {
-        Alert alert = new Alert(AlertType.ERROR);
-        alert.setTitle("Error");
+    public void showAlert(AlertType type, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(type == AlertType.ERROR ? "Error" : "Success");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
     }
 
+    public void showError(String message) {
+        showAlert(AlertType.ERROR, message);
+    }
+
     public void showSuccess(String message) {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle("Success");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        showAlert(AlertType.INFORMATION, message);
     }
 }

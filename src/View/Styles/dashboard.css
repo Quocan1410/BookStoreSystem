@@ -1,0 +1,82 @@
+.top-form {
+	-fx-background-color: #fff;
+	-fx-border-color: #000;
+	-fx-border-width: 0px 0px .2px 0px;
+}
+
+.right-form {
+	-fx-background-color: #fff;
+}
+
+.semi-top-form {
+	-fx-background-color: #efefef;
+	-fx-border-color: #ccc;
+	-fx-border-width: 0px 0px .2px 0px;
+}
+
+.vbox {
+	-fx-background-color: #dcdcdc;
+}
+
+.close {
+	-fx-background-color: transparent;
+	-fx-cursor: hand;	
+}
+
+.close:hover {
+	-fx-background-color: red;
+}
+
+.minimize {
+	-fx-background-color: transparent;
+	-fx-cursor: hand;
+}
+
+.minimize:hover {
+	-fx-background-color: #ddd;
+}
+
+.nav-form {
+	-fx-background-color: #dcdcdc;
+	-fx-border-color: #000;
+	-fx-border-width: 0px 0px 0px 0px;
+}
+
+.nav-btn {
+	-fx-background-color: transparent;
+	-fx-cursor: hand;
+	-fx-font-size: 13px;
+	-fx-text-fill: #000;
+	-fx-font-weight: 700;
+	-fx-alignment: CENTER-LEFT;
+}
+
+.sign-out {
+	-fx-cursor: hand;
+	-fx-background-radius: 50%; 
+}
+
+.sign-out:hover {
+	-fx-background-color: #58ae78;
+}
+
+.shadow {
+	-fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 8, 0, 0, 0);
+}
+
+.bank {
+	-fx-background-color: #dfdfdf;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

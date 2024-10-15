@@ -3,100 +3,37 @@ package Controller;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import Model.AutheModel;
+import Model.AuthModel;
 import Utils.AlertNoti;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class AuthenticationController implements Initializable {
 
-	@FXML
-	private Button closeBtn;
+	@FXML private Button closeBtn, forgotPassword_btn, login_btn, newPassword_btn, signUp_btn;
+    @FXML private Hyperlink forgotPassword_createAccount, login_createAccount, login_forgotPassword, newPassword_createAccount, signUp_haveAccount;
+    @FXML private TextField forgotPassword_email, forgotPassword_username, login_username, login_showPassword, signUp_email, signUp_username;
+    @FXML private PasswordField login_password, newPassword_confirmPassword, newPassword_password, signUp_confirmPassword, signUp_password;
+    @FXML private CheckBox login_selectShowPassword;
+    @FXML private AnchorPane forgotPassword_form, login_form, newPassword_form, signUp_form;
 
-	@FXML
-	private Button forgotPassword_btn;
-
-	@FXML
-	private Hyperlink forgotPassword_createAccount;
-
-	@FXML
-	private TextField forgotPassword_email;
-
-	@FXML
-	private AnchorPane forgotPassword_form;
-
-	@FXML
-	private TextField forgotPassword_username;
-
-	@FXML
-	private Button login_btn;
-
-	@FXML
-	private Hyperlink login_createAccount;
-
-	@FXML
-	private Hyperlink login_forgotPassword;
-
-	@FXML
-	private AnchorPane login_form;
-
-	@FXML
-	private PasswordField login_password;
-
-	@FXML
-	private CheckBox login_selectShowPassword;
-
-	@FXML
-	private TextField login_showPassword;
-
-	@FXML
-	private TextField login_username;
-
-	@FXML
-	private Button newPassword_btn;
-
-	@FXML
-	private PasswordField newPassword_confirmPassword;
-
-	@FXML
-	private Hyperlink newPassword_createAccount;
-
-	@FXML
-	private AnchorPane newPassword_form;
-
-	@FXML
-	private PasswordField newPassword_password;
-
-	@FXML
-	private Button signUp_btn;
-
-	@FXML
-	private PasswordField signUp_confirmPassword;
-
-	@FXML
-	private TextField signUp_email;
-
-	@FXML
-	private AnchorPane signUp_form;
-
-	@FXML
-	private Hyperlink signUp_haveAccount;
-
-	@FXML
-	private PasswordField signUp_password;
-
-	@FXML
-	private TextField signUp_username;
-
-	private AutheModel userModel = new AutheModel();
-
+    private AuthModel userModel = new AuthModel();
+	
+	private String tempUsername, tempEmail;
+	private double x = 0, y = 0; 
+    
 	@FXML
 	public void close() {
 		System.exit(0);
@@ -118,6 +55,31 @@ public class AuthenticationController implements Initializable {
 				
 				if (validCredentials) {
 					alert.showSuccess("Successfully signed in!");
+					
+					login_form.getScene().getWindow().hide();
+					
+					Parent root = FXMLLoader.load(getClass().getResource("/view/Fxml/dashboard.fxml"));
+					Stage stage = new Stage();
+					Scene scene = new Scene(root);
+					
+					// Drag functionality for undecorated stage
+					root.setOnMousePressed(e -> {
+						x = e.getSceneX();
+						y = e.getSceneY();
+					});
+					root.setOnMouseDragged(e -> {
+						stage.setX(e.getScreenX() - x);
+						stage.setY(e.getScreenY() - y);
+						stage.setOpacity(0.8);
+					});
+					root.setOnMouseReleased(e -> stage.setOpacity(1));
+					
+					
+					stage.initStyle(StageStyle.TRANSPARENT);
+					
+					stage.setScene(scene);
+					stage.show();
+					
 				} else {
 					alert.showError("Invalid Username or Password");
 				}
@@ -199,85 +161,89 @@ public class AuthenticationController implements Initializable {
 	    forgotPassword_form.setVisible(showForgotPassword);
 	    newPassword_form.setVisible(false);
 	}
-
-	@FXML
-    public void forgotPassword() {
-        String username = forgotPassword_username.getText();
-        String email = forgotPassword_email.getText();
-        
-        AlertNoti alert = new AlertNoti();
-        
-        if(username.isEmpty() || email.isEmpty()) {
-            alert.showError("Please fill all blank fields");
-        } else {
-            try {
-                boolean validInfo = userModel.checkForgotPassword(username, email);
-                if (validInfo) {
-                    login_form.setVisible(false);
-                    signUp_form.setVisible(false);
-                    forgotPassword_form.setVisible(false);
-                    newPassword_form.setVisible(true);
-                    
-                    forgotPassword_username.setText("");
-                    forgotPassword_email.setText("");
-                } else {
-                    alert.showError("Invalid Information");
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
 	
 	@FXML
-    public void saveNewPassword() {
-        String newPassword = newPassword_password.getText();
-        String confirmPassword = newPassword_confirmPassword.getText();
-        String username = forgotPassword_username.getText();
-        String email = forgotPassword_email.getText();
-        
-        AlertNoti alert = new AlertNoti();
+	public void forgotPassword() {
+	    String username = forgotPassword_username.getText();
+	    String email = forgotPassword_email.getText();
 
-        if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
-            alert.showError("All fields are necessary to be filled");
-            return;
-        }
+	    AlertNoti alert = new AlertNoti();
 
-        if (!newPassword.equals(confirmPassword)) {
-            alert.showError("Passwords do not match");
-            return;
-        }
+	    if (username.isEmpty() || email.isEmpty()) {
+	        alert.showError("Please fill all blank fields");
+	    } else {
+	        try {
+	            boolean validInfo = userModel.checkForgotPassword(username, email);
+	            if (validInfo) {
+	                // Store the username and email for later use
+	                tempUsername = username;
+	                tempEmail = email;
 
-        if (newPassword.length() < 6) {
-            alert.showError("Password must be at least 6 characters");
-            return;
-        }
+	                login_form.setVisible(false);
+	                signUp_form.setVisible(false);
+	                forgotPassword_form.setVisible(false);
+	                newPassword_form.setVisible(true);
 
-        try {
-            boolean passwordUpdated = userModel.updatePassword(username, email, newPassword);
-            if (passwordUpdated) {
-                alert.showSuccess("Password has been successfully changed!");
-                // Optionally, switch back to login form
-                newPassword_form.setVisible(false);
-                login_form.setVisible(true);
-                
-                login_username.setText("");
-                login_password.setVisible(true);
-                login_password.setText("");
-                login_showPassword.setVisible(false);
-                login_selectShowPassword.setSelected(false);
-                
-                newPassword_password.setText("");
-                newPassword_confirmPassword.setText("");
-            } else {
-                alert.showError("Failed to update the password. Please check your username and email.");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            alert.showError("An error occurred while updating the password.");
-        }
-    }
-	
+	                forgotPassword_username.setText("");
+	                forgotPassword_email.setText("");
+	            } else {
+	                alert.showError("Invalid Information");
+	            }
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+	    }
+	}
+
+	@FXML
+	public void saveNewPassword() {
+	    String newPassword = newPassword_password.getText();
+	    String confirmPassword = newPassword_confirmPassword.getText();
+
+	    AlertNoti alert = new AlertNoti();
+
+	    if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
+	        alert.showError("All fields are necessary to be filled");
+	        return;
+	    }
+
+	    if (!newPassword.equals(confirmPassword)) {
+	        alert.showError("Passwords do not match");
+	        return;
+	    }
+
+	    if (newPassword.length() < 6) {
+	        alert.showError("Password must be at least 6 characters");
+	        return;
+	    }
+
+	    try {
+	        // Use the stored tempUsername and tempEmail to update the password
+	        boolean passwordUpdated = userModel.updatePassword(tempUsername, tempEmail, newPassword);
+	        if (passwordUpdated) {
+	            alert.showSuccess("Password has been successfully changed!");
+
+	            newPassword_form.setVisible(false);
+	            login_form.setVisible(true);
+
+	            login_username.setText("");
+	            login_password.setVisible(true);
+	            login_password.setText("");
+	            login_showPassword.setVisible(false);
+	            login_selectShowPassword.setSelected(false);
+
+	            newPassword_password.setText("");
+	            newPassword_confirmPassword.setText("");
+	        } else {
+	            alert.showError("Failed to update the password. Please check your username and email.");
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        alert.showError("An error occurred while updating the password.");
+	    }
+	}
+
+
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
 		// TODO Auto-generated method stub

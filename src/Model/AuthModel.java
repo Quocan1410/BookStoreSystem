@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import Utils.DBConnection;
 
-public class AutheModel {
+public class AuthModel {
 
     private Connection connect;
 
@@ -116,6 +116,8 @@ public class AutheModel {
             connect = DBConnection.connect();
             Statement stmt = connect.createStatement();
             rowsAffected = stmt.executeUpdate(updateData);
+            
+            
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {

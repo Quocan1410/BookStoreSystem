@@ -18,7 +18,7 @@
             <AnchorPane layoutY="1.0" prefHeight="424.0" prefWidth="320.0" styleClass="right-form" stylesheets="@../Styles/Login.css">
                <children>
                   <FontAwesomeIcon glyphName="BOOK" layoutX="110.0" layoutY="204.0" size="9em" text="" />
-                  <Label layoutX="91.0" layoutY="232.0" text="BookStore System">
+                  <Label layoutX="88.0" layoutY="232.0" text="The Reading Room">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
@@ -45,16 +45,16 @@
                      </font>
                   </TextField>
                   <FontAwesomeIcon glyphName="LOCK" layoutX="57.0" layoutY="244.0" size="1.5em" text="" />
-                  <PasswordField fx:id="login_password" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </PasswordField>
                   <TextField fx:id="login_showPassword" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" styleClass="textfield" stylesheets="@../Styles/Login.css">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </TextField>
+                  <PasswordField fx:id="login_password" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </PasswordField>
                   <Hyperlink fx:id="login_forgotPassword" layoutX="175.0" layoutY="268.0" onAction="#switchForm" text="Forgot Password?" />
                   <Button fx:id="login_btn" layoutX="120.0" layoutY="341.0" mnemonicParsing="false" onAction="#signIn" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Login">
                      <font>

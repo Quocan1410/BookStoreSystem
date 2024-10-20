@@ -6,8 +6,14 @@ import java.sql.SQLException;
 
 public class DBConnection {
     private static final String DB_URL = "jdbc:sqlite:Users.db";
+    private static Connection connection;
 
-    public static Connection connect() throws SQLException {
-        return DriverManager.getConnection(DB_URL);
+    private DBConnection() {}
+
+    public static Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            connection = DriverManager.getConnection(DB_URL);
+        }
+        return connection;
     }
 }

@@ -3,9 +3,9 @@ package Utils;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
-public class AlertNoti {
+public class AlertUtil  {
 
-    public void showAlert(AlertType type, String message) {
+    public static void showAlert(AlertType type, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(type == AlertType.ERROR ? "Error" : "Success");
         alert.setHeaderText(null);
@@ -13,11 +13,11 @@ public class AlertNoti {
         alert.showAndWait();
     }
 
-    public void showError(String message) {
+    public static void showError(String message) {
         showAlert(AlertType.ERROR, message);
     }
 
-    public void showSuccess(String message) {
+    public static void showSuccess(String message) {
         showAlert(AlertType.INFORMATION, message);
     }
 }

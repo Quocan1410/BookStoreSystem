@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AuthenticationController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <BorderPane prefHeight="600.0" prefWidth="1100.0" stylesheets="@../Styles/dashboard.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="45.0" prefWidth="1100.0" styleClass="semi-top-form" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="58.0" layoutY="-68.0" prefHeight="35.0" prefWidth="1100.0" styleClass="top-form" stylesheets="@../Styles/dashboard.css" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <FontAwesomeIcon glyphName="BOOK" layoutX="14.0" layoutY="26.0" size="1.5em" text="" />
+                              <Label layoutX="39.0" layoutY="8.0" text="The Reading Room">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="closeBtn" layoutX="1064.0" layoutY="7.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/dashboard.css">
+                                 <graphic>
+                                    <FontAwesomeIcon glyphName="CLOSE" size="1.1em" text="" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" styleClass="right-form" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutY="-7.0" prefHeight="554.0" prefWidth="856.0" stylesheets="@../Styles/editProfile.css" AnchorPane.bottomAnchor="7.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="-7.0">
+                           <children>
+                              <Text layoutX="381.0" layoutY="65.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Profile Settings">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                              </Text>
+                              <VBox alignment="CENTER_LEFT" layoutX="94.0" layoutY="117.0" prefHeight="222.0" prefWidth="658.0" spacing="20.0">
+                                 <children>
+                                    <Label text="Profile details">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox prefHeight="19.0" prefWidth="798.0">
+                                       <children>
+                                          <Label alignment="BASELINE_CENTER" contentDisplay="CENTER" prefHeight="29.0" prefWidth="70.0" text="First Name:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane prefHeight="200.0" prefWidth="140.0" />
+                                          <TextField fx:id="firstNameField" prefHeight="0.0" prefWidth="364.0" stylesheets="@../Styles/editProfile.css" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="19.0" prefWidth="798.0">
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="69.0" text="Last Name:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane prefHeight="200.0" prefWidth="140.0" />
+                                          <TextField fx:id="lastNameField" prefHeight="0.0" prefWidth="364.0" stylesheets="@../Styles/editProfile.css" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="19.0" prefWidth="798.0">
+                                       <children>
+                                          <Label prefHeight="29.0" prefWidth="37.0" text="Email:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane prefHeight="29.0" prefWidth="171.0" />
+                                          <TextField fx:id="emailField" prefHeight="0.0" prefWidth="364.0" stylesheets="@../Styles/editProfile.css" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="19.0" prefWidth="798.0">
+                                       <children>
+                                          <Label prefHeight="30.0" prefWidth="62.0" text="Password:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane prefHeight="29.0" prefWidth="146.0" />
+                                          <PasswordField fx:id="passwordField" prefHeight="9.0" prefWidth="364.0" styleClass="text-input" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <Button graphicTextGap="8.0" layoutX="591.0" layoutY="429.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="123.0" styleClass="saveBtn" stylesheets="@../Styles/editProfile.css" text="Save Change(s)">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="WHITE" glyphName="SAVE" size="1.4em" textAlignment="CENTER" />
+                                 </graphic>
+                                 <opaqueInsets>
+                                    <Insets bottom="4.0" top="4.0" />
+                                 </opaqueInsets>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+               <left>
+                  <AnchorPane prefHeight="554.0" prefWidth="235.0" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <FontAwesomeIcon glyphName="USER" layoutX="77.0" layoutY="86.0" size="7em" />
+                        <Label fx:id="welcomeLabel" layoutX="44.0" layoutY="109.0" text="Welcome, UseName">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Line endX="118.79997253417969" endY="-1.52587890625E-5" layoutX="110.0" layoutY="186.0" startX="-100.0" />
+                        <Button fx:id="editProfileButton" layoutX="84.0" layoutY="137.0" mnemonicParsing="false" text="Edit">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <graphic>
+                              <FontAwesomeIcon glyphName="PENCIL" />
+                           </graphic>
+                        </Button>
+                        <Button alignment="CENTER" contentDisplay="CENTER" layoutX="91.0" layoutY="497.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="22.0" styleClass="sign-out" stylesheets="@../Styles/dashboard.css">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="SIGN_OUT" size="1.4em" text="" />
+                           </graphic>
+                        </Button>
+                        <VBox alignment="CENTER_RIGHT" layoutX="9.0" layoutY="186.0" prefHeight="156.0" prefWidth="228.0" spacing="20.0" stylesheets="@../Styles/editProfile.css">
+                           <padding>
+                              <Insets top="15.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER" prefHeight="30.0" prefWidth="202.0" stylesheets="@../Styles/editProfile.css">
+                                 <children>
+                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text=" Dashboard">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="HOME" size="1.2em" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                                 <styleClass>
+                                    <String fx:value="selected" />
+                                    <String fx:value="selected-border" />
+                                 </styleClass>
+                              </HBox>
+                              <HBox alignment="CENTER" prefHeight="0.0" prefWidth="202.0" styleClass="selected">
+                                 <children>
+                                    <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text=" Book Store">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="BOOK" size="1.2em" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER" prefHeight="16.0" prefWidth="202.0" styleClass="selected">
+                                 <children>
+                                    <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text=" Shopping Cart">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="SHOPPING_CART" size="1.2em" text="" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                     <styleClass>
+                        <String fx:value="nav-form" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                  </AnchorPane>
+               </left>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

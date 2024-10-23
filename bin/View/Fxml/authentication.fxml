@@ -86,42 +86,54 @@
                         <FontAwesomeIcon glyphName="CLOSE" size="1.2em" text="" textAlignment="CENTER" />
                      </graphic>
                   </Button>
-                  <FontAwesomeIcon glyphName="USER_PLUS" layoutX="137.0" layoutY="77.0" size="4em" text="" />
-                  <Label alignment="CENTER" layoutX="120.0" layoutY="94.0" prefHeight="30.0" prefWidth="80.0" text="Sign Up">
+                  <FontAwesomeIcon glyphName="USER_PLUS" layoutX="136.0" layoutY="58.0" size="4em" text="" />
+                  <Label alignment="CENTER" layoutX="120.0" layoutY="65.0" prefHeight="30.0" prefWidth="80.0" text="Sign Up">
                      <font>
                         <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
-                  <FontAwesomeIcon glyphName="ENVELOPE" layoutX="54.0" layoutY="159.0" size="1.4em" />
-                  <TextField fx:id="signUp_email" layoutX="50.0" layoutY="138.0" prefHeight="32.0" prefWidth="220.0" promptText="Email Address" styleClass="textfield" stylesheets="@../Styles/Login.css">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </TextField>
-                  <FontAwesomeIcon glyphName="USER" layoutX="56.0" layoutY="201.0" size="1.4em" text="" />
-                  <TextField fx:id="signUp_username" layoutX="50.0" layoutY="180.0" prefHeight="32.0" prefWidth="220.0" promptText="Username" styleClass="textfield" stylesheets="@../Styles/Login.css">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </TextField>
-                  <FontAwesomeIcon glyphName="LOCK" layoutX="57.0" layoutY="244.0" size="1.5em" text="" />
-                  <PasswordField fx:id="signUp_password" layoutX="50.0" layoutY="222.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                  <FontAwesomeIcon glyphName="ENVELOPE" layoutX="53.0" layoutY="127.0" size="1.4em" text="" />
+                  <FontAwesomeIcon glyphName="USER" layoutX="54.0" layoutY="169.0" size="1.4em" text="" />
+                  <FontAwesomeIcon glyphName="LOCK" layoutX="56.0" layoutY="298.0" size="1.5em" text="" wrappingWidth="10.800000190734863" />
+                  <PasswordField fx:id="signUp_password" layoutX="50.0" layoutY="275.0" prefHeight="32.0" prefWidth="220.0" promptText="Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </PasswordField>
-                  <FontAwesomeIcon glyphName="CHECK" layoutX="54.0" layoutY="286.0" size="1.4em" text="" />
-                  <PasswordField fx:id="signUp_confirmPassword" layoutX="50.0" layoutY="263.0" prefHeight="32.0" prefWidth="220.0" promptText="Confirm Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                  <FontAwesomeIcon glyphName="CHECK" layoutX="53.0" layoutY="341.0" size="1.4em" text="" />
+                  <PasswordField fx:id="signUp_confirmPassword" layoutX="50.0" layoutY="320.0" prefHeight="32.0" prefWidth="220.0" promptText="Confirm Password" styleClass="textfield" stylesheets="@../Styles/Login.css">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </PasswordField>
-                  <Button fx:id="signUp_btn" layoutX="120.0" layoutY="340.0" mnemonicParsing="false" onAction="#signUp" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Register">
+                  <Button fx:id="signUp_btn" layoutX="120.0" layoutY="367.0" mnemonicParsing="false" onAction="#signUp" prefHeight="30.0" prefWidth="80.0" styleClass="login-btn" stylesheets="@../Styles/Login.css" text="Register">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Button>
-                  <Hyperlink fx:id="signUp_haveAccount" layoutX="92.0" layoutY="386.0" onAction="#switchForm" text="Already have an account?" underline="true" />
+                  <Hyperlink fx:id="signUp_haveAccount" layoutX="88.0" layoutY="398.0" onAction="#switchForm" text="Already have an account?" underline="true" />
+                  <TextField fx:id="signUp_firstName" layoutX="50.0" layoutY="188.0" prefHeight="32.0" prefWidth="220.0" promptText="FirstName" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <TextField fx:id="signUp_lastName" layoutX="50.0" layoutY="233.0" prefHeight="32.0" prefWidth="220.0" promptText="LastName" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <TextField fx:id="signUp_email" layoutX="50.0" layoutY="104.0" prefHeight="32.0" prefWidth="220.0" promptText="Email Address" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <TextField fx:id="signUp_username" layoutX="50.0" layoutY="146.0" prefHeight="32.0" prefWidth="220.0" promptText="Username" styleClass="textfield" stylesheets="@../Styles/Login.css">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="USER" layoutX="54.0" layoutY="209.0" size="1.4em" text="" />
+                  <FontAwesomeIcon glyphName="USER" layoutX="54.0" layoutY="254.0" size="1.4em" text="" />
                </children>
             </AnchorPane>
          </children>

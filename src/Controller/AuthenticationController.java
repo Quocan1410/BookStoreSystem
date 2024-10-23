@@ -22,7 +22,7 @@ public class AuthenticationController implements Initializable {
 
     @FXML private Button closeBtn, forgotPassword_btn, login_btn, newPassword_btn, signUp_btn;
     @FXML private Hyperlink forgotPassword_createAccount, login_createAccount, login_forgotPassword, newPassword_createAccount, signUp_haveAccount;
-    @FXML private TextField forgotPassword_email, forgotPassword_username, login_username, login_showPassword, signUp_email, signUp_username;
+    @FXML private TextField forgotPassword_email, forgotPassword_username, login_username, login_showPassword, signUp_email, signUp_username, signUp_firstName, signUp_lastName;
     @FXML private PasswordField login_password, newPassword_confirmPassword, newPassword_password, signUp_confirmPassword, signUp_password;
     @FXML private CheckBox login_selectShowPassword;
     @FXML private AnchorPane forgotPassword_form, login_form, newPassword_form, signUp_form;
@@ -45,10 +45,11 @@ public class AuthenticationController implements Initializable {
             AlertUtil.showError("Invalid Username or Password");
         } else {
             try {
-                boolean validCredentials = userDAO.validateSignIn(username, password);
+                User user = userDAO.validateSignIn(username, password);
                 
-                if (validCredentials) {
-                    AlertUtil.showSuccess("Successfully signed in!");
+                if (user != null) {
+                    String welcomeMessage = "Welcome, " + user.getFirstName() + " " + user.getLastName() + "!";
+                    AlertUtil.showSuccess(welcomeMessage);
                     openDashboard();
                 } else {
                     AlertUtil.showError("Invalid Username or Password");
@@ -60,19 +61,33 @@ public class AuthenticationController implements Initializable {
         }
     }
 
-    private void openDashboard() throws Exception {
-        login_form.getScene().getWindow().hide();
-        
-        Parent root = FXMLLoader.load(getClass().getResource("/view/Fxml/dashboard.fxml"));
-        Stage stage = new Stage();
-        Scene scene = new Scene(root);
-        
-        SceneController.setupDraggableStage(root, stage);
-        
-        stage.initStyle(StageStyle.TRANSPARENT);
-        stage.setScene(scene);
-        stage.show();
-    }
+
+	private void openDashboard() throws Exception {
+		login_form.getScene().getWindow().hide();
+
+		Parent root = FXMLLoader.load(getClass().getResource("/View/Fxml/dashboard.fxml"));
+
+		Stage dashBoardstage = new Stage();
+		Scene scene = new Scene(root);
+
+		scene.getStylesheets().add(getClass().getResource("/View/Styles/dashboard.css").toExternalForm());
+
+		root.setOnMousePressed(e -> {
+			x = e.getSceneX();
+			y = e.getSceneY();
+		});
+		root.setOnMouseDragged(e -> {
+			dashBoardstage.setX(e.getScreenX() - x);
+			dashBoardstage.setY(e.getScreenY() - y);
+			dashBoardstage.setOpacity(0.8);
+		});
+		root.setOnMouseReleased(e -> dashBoardstage.setOpacity(1));
+
+		dashBoardstage.initStyle(StageStyle.UNDECORATED);
+		dashBoardstage.setScene(scene);
+		dashBoardstage.setTitle("Login Page");
+		dashBoardstage.show();
+	}
 
     @FXML
     public void showPassword() {
@@ -96,12 +111,15 @@ public class AuthenticationController implements Initializable {
     @FXML
     public void signUp() {
         String username = signUp_username.getText();
+        String firstName = signUp_firstName.getText();  // Add First Name
+        String lastName = signUp_lastName.getText();    // Add Last Name
         String password = signUp_password.getText();
         String confirmPassword = signUp_confirmPassword.getText();
         String email = signUp_email.getText();
 
         try {
-            if (username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() || email.isEmpty()) {
+            if (username.isEmpty() || firstName.isEmpty() || lastName.isEmpty() || 
+                password.isEmpty() || confirmPassword.isEmpty() || email.isEmpty()) {
                 AlertUtil.showError("All fields are necessary to be filled");
             } else if (!password.equals(confirmPassword)) {
                 AlertUtil.showError("Passwords do not match");
@@ -110,13 +128,13 @@ public class AuthenticationController implements Initializable {
             } else if (userDAO.isUsernameTaken(username)) {
                 AlertUtil.showError("Username is already taken");
             } else {
-                User newUser = new User(username, password, email);
+                User newUser = new User(username, password, email, firstName, lastName);  // Add First and Last Name
                 userDAO.registerUser(newUser);
                 AlertUtil.showSuccess("Registered Successfully!");
 
                 signUp_form.setVisible(false);
                 login_form.setVisible(true);
-                
+
                 clearSignUpFields();
             }
         } catch (Exception e) {

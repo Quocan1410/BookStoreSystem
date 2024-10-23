@@ -1,6 +1,5 @@
 package Model;
 
-import Model.User;
 import Utils.DBConnection;
 
 import java.sql.*;
@@ -22,25 +21,38 @@ public class UserDAO {
         }
         return instance;
     }
-
-    public boolean validateSignIn(String username, String password) throws SQLException {
-        String sql = "SELECT username, password FROM Users WHERE username = ? AND password = ?";
+    
+    public User validateSignIn(String username, String password) throws SQLException {
+        String sql = "SELECT username, password, firstName, lastName FROM Users WHERE username = ? AND password = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             pstmt.setString(2, password);
             try (ResultSet rs = pstmt.executeQuery()) {
-                return rs.next();
+                if (rs.next()) {
+                    // If the credentials are valid, return a User object
+                    return new User(
+                        rs.getString("username"),
+                        rs.getString("password"),
+                        null, // email is not fetched here
+                        rs.getString("firstName"),
+                        rs.getString("lastName")
+                    );
+                }
             }
         }
+        return null; // Return null if credentials are invalid
     }
 
+    
     public void createUsersTable() throws SQLException {
         String sql = "CREATE TABLE IF NOT EXISTS Users (" +
                      "id INTEGER PRIMARY KEY, " +
                      "username varchar(100) NOT NULL, " +
                      "password varchar(100) NOT NULL, " +
-                     "email varchar(100) NOT NULL)";
+                     "email varchar(100) NOT NULL, " +
+                     "firstName varchar(100), " +    // Add this line
+                     "lastName varchar(100))";       // Add this line
         try (Connection conn = DBConnection.getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
@@ -59,12 +71,14 @@ public class UserDAO {
     }
 
     public void registerUser(User user) throws SQLException {
-        String sql = "INSERT INTO Users (username, password, email) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO Users (username, password, email, firstName, lastName) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, user.getUsername());
             pstmt.setString(2, user.getPassword());
             pstmt.setString(3, user.getEmail());
+            pstmt.setString(4, user.getFirstName());   // Add First Name
+            pstmt.setString(5, user.getLastName());    // Add Last Name
             pstmt.executeUpdate();
         }
     }

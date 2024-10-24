@@ -17,9 +17,9 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.DashboardController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AdminController">
    <children>
-      <AnchorPane fx:id="dashboard" prefHeight="200.0" prefWidth="200.0">
+      <AnchorPane fx:id="admin_form" prefHeight="200.0" prefWidth="200.0">
          <children>
             <BorderPane prefHeight="600.0" prefWidth="1100.0" stylesheets="@../Styles/dashboard.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                <top>
@@ -46,7 +46,7 @@
                <center>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0" styleClass="right-form" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
                      <children>
-                        <AnchorPane layoutX="77.0" layoutY="95.0" prefHeight="554.4" prefWidth="880.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="admin_dashboard_form" layoutX="77.0" layoutY="95.0" prefHeight="554.4" prefWidth="880.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <AnchorPane layoutX="4.0" prefHeight="194.0" prefWidth="840.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
@@ -66,7 +66,7 @@
                                                 <Font name="System Bold" size="15.0" />
                                              </font>
                                           </Label>
-                                          <Label alignment="CENTER_RIGHT" layoutX="74.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="0">
+                                          <Label fx:id="admin_dashboard_AB" alignment="CENTER_RIGHT" layoutX="74.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -85,7 +85,7 @@
                                                 <Font name="System Bold" size="15.0" />
                                              </font>
                                           </Label>
-                                          <Label alignment="CENTER_RIGHT" layoutX="73.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="\$0.0">
+                                          <Label fx:id="admin_dashboard_TI" alignment="CENTER_RIGHT" layoutX="73.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="\$0.0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -104,7 +104,7 @@
                                                 <Font name="System Bold" size="15.0" />
                                              </font>
                                           </Label>
-                                          <Label alignment="CENTER_RIGHT" layoutX="73.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="0">
+                                          <Label fx:id="admin_dashboard_TC" alignment="CENTER_RIGHT" layoutX="73.0" layoutY="14.0" prefHeight="22.0" prefWidth="178.0" text="0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -115,7 +115,7 @@
                               </AnchorPane>
                            </children>
                         </AnchorPane>
-                        <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="554.4" prefWidth="852.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="inventory_form" layoutX="14.0" layoutY="14.0" prefHeight="554.4" prefWidth="852.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <AnchorPane layoutX="8.0" prefHeight="195.0" prefWidth="836.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
@@ -123,13 +123,16 @@
                                     <String fx:value="white-bg" />
                                  </styleClass>
                                  <children>
-                                    <AnchorPane layoutX="39.0" layoutY="7.0" prefHeight="144.0" prefWidth="109.0" stylesheets="@../Styles/admin.css">
+                                    <AnchorPane fx:id="inventory_imageView" layoutX="39.0" layoutY="7.0" prefHeight="144.0" prefWidth="109.0" stylesheets="@../Styles/admin.css">
                                        <styleClass>
                                           <String fx:value="shadow" />
                                           <String fx:value="white-bg" />
                                        </styleClass>
+                                       <children>
+                                          <ImageView fitHeight="143.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" />
+                                       </children>
                                     </AnchorPane>
-                                    <Button layoutX="38.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="110.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Import">
+                                    <Button fx:id="inventory_importBtn" layoutX="38.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="110.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Import">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
@@ -139,41 +142,41 @@
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="275.0" layoutY="10.0" styleClass="text-field" stylesheets="@../Styles/admin.css" />
+                                    <TextField fx:id="inventory_bookID" layoutX="275.0" layoutY="10.0" styleClass="text-field" stylesheets="@../Styles/admin.css" />
                                     <Label layoutX="186.0" layoutY="55.0" text="Book Title:">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="275.0" layoutY="52.0" styleClass="text-field" stylesheets="@../Styles/admin.css" />
+                                    <TextField fx:id="inventory_bookTitle" layoutX="275.0" layoutY="52.0" styleClass="text-field" stylesheets="@../Styles/admin.css" />
                                     <Label layoutX="186.0" layoutY="100.0" text="Author:">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="275.0" layoutY="97.0" stylesheets="@../Styles/admin.css" />
+                                    <TextField fx:id="inventory_author" layoutX="275.0" layoutY="97.0" stylesheets="@../Styles/admin.css" />
                                     <Label layoutX="496.0" layoutY="99.0" text="Prices:">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="624.0" layoutY="9.0" stylesheets="@../Styles/admin.css" />
+                                    <TextField fx:id="inventory_physicalCopies" layoutX="624.0" layoutY="9.0" stylesheets="@../Styles/admin.css" />
                                     <Label layoutX="496.0" layoutY="12.0" text="Physical Copies:">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="624.0" layoutY="51.0" stylesheets="@../Styles/admin.css" />
+                                    <TextField fx:id="inventory_soldCopies" layoutX="624.0" layoutY="51.0" stylesheets="@../Styles/admin.css" />
                                     <Label layoutX="496.0" layoutY="54.0" text="Sold Copies:">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="624.0" layoutY="96.0" stylesheets="@../Styles/admin.css" />
-                                    <Button layoutX="428.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Add" />
-                                    <Button layoutX="519.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Update" />
-                                    <Button layoutX="608.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Clear" />
-                                    <Button layoutX="699.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Delete" />
+                                    <TextField fx:id="inventory_prices" layoutX="624.0" layoutY="96.0" stylesheets="@../Styles/admin.css" />
+                                    <Button fx:id="inventory_addBtn" layoutX="428.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Add" />
+                                    <Button fx:id="inventory_updateBtn" layoutX="519.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Update" />
+                                    <Button fx:id="inventory_clearBtn" layoutX="608.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Clear" />
+                                    <Button fx:id="inventory_deleteBtn" layoutX="699.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Delete" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane layoutX="7.0" layoutY="207.0" prefHeight="342.0" prefWidth="838.0" stylesheets="@../Styles/admin.css">
@@ -182,19 +185,39 @@
                                     <String fx:value="white-bg" />
                                  </styleClass>
                                  <children>
-                                    <TableView prefHeight="342.0" prefWidth="837.0" stylesheets="@../Styles/admin.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
+                                    <TableView fx:id="inventory_tableView" prefHeight="342.0" prefWidth="837.0" stylesheets="@../Styles/admin.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
                                       <columns>
-                                        <TableColumn prefWidth="75.0" text="Book ID" />
-                                        <TableColumn prefWidth="250.39996337890625" text="Book Title" />
-                                          <TableColumn minWidth="0.0" prefWidth="144.0" text="Author" />
-                                          <TableColumn minWidth="0.0" prefWidth="132.0" text="Physical Copies" />
-                                          <TableColumn prefWidth="97.60003662109375" text="Prices ($)" />
-                                          <TableColumn prefWidth="144.00006103515625" text="Sold Copies" />
+                                        <TableColumn fx:id="inventory_col_bookID" prefWidth="75.0" text="Book ID" />
+                                        <TableColumn fx:id="inventory_col_bookTitle" prefWidth="250.39996337890625" text="Book Title" />
+                                          <TableColumn fx:id="inventory_col_author" minWidth="0.0" prefWidth="144.0" text="Author" />
+                                          <TableColumn fx:id="inventory_col_physicalCopies" minWidth="0.0" prefWidth="132.0" text="Physical Copies" />
+                                          <TableColumn fx:id="inventory_col_prices" prefWidth="97.60003662109375" text="Prices ($)" />
+                                          <TableColumn fx:id="inventory_col_soldCopies" prefWidth="144.00006103515625" text="Sold Copies" />
                                       </columns>
                                     </TableView>
                                  </children>
                               </AnchorPane>
-                              <ImageView fitHeight="172.0" fitWidth="149.0" layoutX="100.0" layoutY="283.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="customers_form" layoutX="39.0" layoutY="14.0" prefHeight="554.4" prefWidth="852.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <Label layoutX="14.0" layoutY="14.0" text="Customers">
+                                 <font>
+                                    <Font name="System Bold" size="22.0" />
+                                 </font>
+                              </Label>
+                              <AnchorPane layoutX="14.0" layoutY="55.0" prefHeight="493.0" prefWidth="828.0">
+                                 <children>
+                                    <TableView fx:id="customers_tableView" layoutX="35.0" layoutY="35.0" prefHeight="493.6" prefWidth="828.0" stylesheets="@../Styles/admin.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                      <columns>
+                                        <TableColumn fx:id="customers_col_customerID" prefWidth="209.60003662109375" text="CustomerID" />
+                                        <TableColumn fx:id="customers_col_customerName" prefWidth="219.199951171875" text="Customer Name" />
+                                          <TableColumn fx:id="customers_col_prices" prefWidth="181.59991455078125" text="Prices ($)" />
+                                          <TableColumn fx:id="customers_col_purchasedDate" prefWidth="216.80010986328125" text="Purchased Date" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
                            </children>
                         </AnchorPane>
                      </children>
@@ -210,7 +233,7 @@
                            </font>
                         </Label>
                         <Line endX="131.6000213623047" endY="-1.52587890625E-5" layoutX="113.0" layoutY="143.0" startX="-101.80000305175781" startY="-1.52587890625E-5" />
-                        <Button alignment="CENTER" contentDisplay="CENTER" layoutX="91.0" layoutY="497.0" mnemonicParsing="false" styleClass="sign-out" stylesheets="@../Styles/dashboard.css">
+                        <Button fx:id="logoutBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="498.0" mnemonicParsing="false" onAction="#logout" styleClass="sign-out" stylesheets="@../Styles/dashboard.css">
                            <graphic>
                               <FontAwesomeIcon glyphName="SIGN_OUT" size="2em" text="" />
                            </graphic>
@@ -222,7 +245,7 @@
                            <children>
                               <HBox alignment="CENTER" prefHeight="30.0" prefWidth="202.0" stylesheets="@../Styles/editProfile.css">
                                  <children>
-                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text=" Dashboard">
+                                    <Button fx:id="dashboard_btn" alignment="CENTER" mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text=" Dashboard">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
@@ -238,7 +261,7 @@
                               </HBox>
                               <HBox alignment="CENTER" prefHeight="0.0" prefWidth="202.0" styleClass="selected">
                                  <children>
-                                    <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text="Inventory">
+                                    <Button fx:id="inventory_btn" mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text="Inventory">
                                        <font>
                                           <Font name="System Bold" size="14.0" />
                                        </font>
@@ -248,7 +271,18 @@
                                     </Button>
                                  </children>
                               </HBox>
-                              <HBox alignment="CENTER" prefHeight="16.0" prefWidth="202.0" styleClass="selected" />
+                              <HBox alignment="CENTER" prefHeight="16.0" prefWidth="202.0" styleClass="selected">
+                                 <children>
+                                    <Button fx:id="customers_btn" mnemonicParsing="false" prefHeight="32.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@../Styles/dashboard.css" text="Customers">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="USERS" size="1.2em" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>

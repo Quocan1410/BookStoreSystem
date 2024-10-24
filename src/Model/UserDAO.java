@@ -6,6 +6,7 @@ import java.sql.*;
 
 public class UserDAO {
     private static UserDAO instance;
+    private static User currentUser;
 
     private UserDAO() {
         try {
@@ -22,6 +23,10 @@ public class UserDAO {
         return instance;
     }
     
+    public User getCurrentUser() {
+        return currentUser; 
+    }
+    
     public User validateSignIn(String username, String password) throws SQLException {
         String sql = "SELECT username, password, firstName, lastName FROM Users WHERE username = ? AND password = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -30,18 +35,19 @@ public class UserDAO {
             pstmt.setString(2, password);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    // If the credentials are valid, return a User object
-                    return new User(
+                    // Set the logged-in user
+                    currentUser = new User(
                         rs.getString("username"),
                         rs.getString("password"),
-                        null, // email is not fetched here
+                        null,  // Assume email isn't fetched here
                         rs.getString("firstName"),
                         rs.getString("lastName")
                     );
+                    return currentUser;  // Return the user if found
                 }
             }
         }
-        return null; // Return null if credentials are invalid
+        return null;  // Return null if credentials are invalid
     }
 
     
@@ -104,6 +110,19 @@ public class UserDAO {
             pstmt.setString(3, email);
             int rowsAffected = pstmt.executeUpdate();
             return rowsAffected > 0;
+        }
+    }
+    
+    public void updateUser(User user) throws SQLException {
+        String sql = "UPDATE Users SET firstName = ?, lastName = ?, email = ?, password = ? WHERE username = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, user.getFirstName());
+            pstmt.setString(2, user.getLastName());
+            pstmt.setString(3, user.getEmail());
+            pstmt.setString(4, user.getPassword());
+            pstmt.setString(5, user.getUsername());
+            pstmt.executeUpdate();
         }
     }
 }

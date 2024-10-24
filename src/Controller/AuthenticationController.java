@@ -48,9 +48,13 @@ public class AuthenticationController implements Initializable {
                 User user = userDAO.validateSignIn(username, password);
                 
                 if (user != null) {
-                    String welcomeMessage = "Welcome, " + user.getFirstName() + " " + user.getLastName() + "!";
-                    AlertUtil.showSuccess(welcomeMessage);
-                    openDashboard();
+                    if (username.equals("admin") && password.equals("reading_admin")) {
+                        openAdminDashboard();
+                    } else {
+                        String welcomeMessage = "Welcome, " + user.getFirstName() + " " + user.getLastName() + "!";
+                        AlertUtil.showSuccess(welcomeMessage);
+                        openDashboard();
+                    }
                 } else {
                     AlertUtil.showError("Invalid Username or Password");
                 }
@@ -60,7 +64,24 @@ public class AuthenticationController implements Initializable {
             }
         }
     }
+    
+    private void openAdminDashboard() throws Exception {
+        login_form.getScene().getWindow().hide();
 
+        Parent root = FXMLLoader.load(getClass().getResource("/View/Fxml/admin.fxml"));
+
+        Stage adminStage = new Stage();
+        Scene scene = new Scene(root);
+
+        scene.getStylesheets().add(getClass().getResource("/View/Styles/admin.css").toExternalForm());
+
+        SceneController.setupDraggableStage(root, adminStage);
+
+        adminStage.initStyle(StageStyle.UNDECORATED);
+        adminStage.setScene(scene);
+        adminStage.setTitle("Admin Dashboard");
+        adminStage.show();
+    }
 
 	private void openDashboard() throws Exception {
 		login_form.getScene().getWindow().hide();

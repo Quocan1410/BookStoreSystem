@@ -56,3 +56,20 @@
 	-fx-background-color: transparent;
 	-fx-size: 40px;
 }
+
+.selected:hover {
+	-fx-background-color: #dcdcdc;
+}
+
+.admin_nav-btn {
+	-fx-background-color: transparent;
+	-fx-cursor: hand;
+	-fx-text-fill: #000;
+	-fx-alignment: CENTER-LEFT;
+}
+
+.selected-border {
+	-fx-border-color: #000;
+	-fx-border-width: 0 2 0 0;
+}
+

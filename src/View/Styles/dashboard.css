@@ -27,15 +27,6 @@
 	-fx-background-color: red;
 }
 
-.minimize {
-	-fx-background-color: transparent;
-	-fx-cursor: hand;
-}
-
-.minimize:hover {
-	-fx-background-color: #ddd;
-}
-
 .nav-form {
 	-fx-background-color: #dcdcdc;
 	-fx-border-color: #000;
@@ -45,7 +36,6 @@
 .nav-btn {
 	-fx-background-color: transparent;
 	-fx-cursor: hand;
-	-fx-font-size: 13px;
 	-fx-text-fill: #000;
 	-fx-font-weight: 700;
 	-fx-alignment: CENTER-LEFT;

@@ -4,7 +4,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
 public class AlertUtil {
-
 	public static void showAlert(AlertType type, String message) {
 		Alert alert = new Alert(type);
 		alert.setTitle(type == AlertType.ERROR ? "Error" : "Success");

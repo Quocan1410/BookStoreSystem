@@ -43,7 +43,7 @@
                <center>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0" styleClass="right-form" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
                      <children>
-                        <AnchorPane fx:id="admin_dashboard_form" prefHeight="554.4" prefWidth="880.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="admin_dashboard_form" prefHeight="554.4" prefWidth="880.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
                            <children>
                               <AnchorPane layoutX="7.0" prefHeight="194.0" prefWidth="840.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
@@ -120,16 +120,16 @@
                                     <String fx:value="white-bg" />
                                  </styleClass>
                                  <children>
-                                    <AnchorPane fx:id="inventory_imageView" layoutX="39.0" layoutY="7.0" prefHeight="144.0" prefWidth="109.0" stylesheets="@../Styles/admin.css">
+                                    <AnchorPane layoutX="39.0" layoutY="7.0" prefHeight="144.0" prefWidth="109.0" stylesheets="@../Styles/admin.css">
                                        <styleClass>
                                           <String fx:value="shadow" />
                                           <String fx:value="white-bg" />
                                        </styleClass>
                                        <children>
-                                          <ImageView fitHeight="143.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" />
+                                          <ImageView fx:id="inventory_imageView" fitHeight="143.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" />
                                        </children>
                                     </AnchorPane>
-                                    <Button fx:id="inventory_importBtn" layoutX="38.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="110.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Import">
+                                    <Button fx:id="inventory_importBtn" layoutX="38.0" layoutY="161.0" mnemonicParsing="false" onAction="#importImage" prefHeight="26.0" prefWidth="110.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Import">
                                        <font>
                                           <Font name="System Bold" size="12.0" />
                                        </font>
@@ -170,10 +170,10 @@
                                        </font>
                                     </Label>
                                     <TextField fx:id="inventory_prices" layoutX="624.0" layoutY="96.0" stylesheets="@../Styles/admin.css" />
-                                    <Button fx:id="inventory_addBtn" layoutX="428.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Add" />
-                                    <Button fx:id="inventory_updateBtn" layoutX="519.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Update" />
-                                    <Button fx:id="inventory_clearBtn" layoutX="608.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Clear" />
-                                    <Button fx:id="inventory_deleteBtn" layoutX="699.0" layoutY="161.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Delete" />
+                                    <Button fx:id="inventory_addBtn" layoutX="428.0" layoutY="161.0" mnemonicParsing="false" onAction="#addBook" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Add" />
+                                    <Button fx:id="inventory_updateBtn" layoutX="519.0" layoutY="161.0" mnemonicParsing="false" onAction="#updateBook" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Update" />
+                                    <Button fx:id="inventory_clearBtn" layoutX="608.0" layoutY="161.0" mnemonicParsing="false" onAction="#clearFields" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Clear" />
+                                    <Button fx:id="inventory_deleteBtn" layoutX="699.0" layoutY="161.0" mnemonicParsing="false" onAction="#deleteBook" prefHeight="26.0" prefWidth="74.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Delete" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane layoutX="7.0" layoutY="207.0" prefHeight="342.0" prefWidth="838.0" stylesheets="@../Styles/admin.css">
@@ -182,7 +182,7 @@
                                     <String fx:value="white-bg" />
                                  </styleClass>
                                  <children>
-                                    <TableView fx:id="inventory_tableView" prefHeight="342.0" prefWidth="837.0" stylesheets="@../Styles/admin.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
+                                    <TableView fx:id="inventory_tableView" onMouseClicked="#selectBook" prefHeight="342.0" prefWidth="837.0" stylesheets="@../Styles/admin.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.7999999999999545" AnchorPane.topAnchor="0.0">
                                        <columns>
                                           <TableColumn fx:id="inventory_col_bookID" prefWidth="75.0" text="Book ID" />
                                           <TableColumn fx:id="inventory_col_bookTitle" prefWidth="250.39996337890625" text="Book Title" />
@@ -196,7 +196,7 @@
                               </AnchorPane>
                            </children>
                         </AnchorPane>
-                        <AnchorPane fx:id="customers_form" layoutX="39.0" layoutY="14.0" prefHeight="554.4" prefWidth="852.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="customers_form" layoutX="39.0" layoutY="14.0" prefHeight="554.4" prefWidth="852.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <Label layoutX="14.0" layoutY="14.0" text="Customers">
                                  <font>

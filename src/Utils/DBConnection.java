@@ -5,16 +5,30 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-	private static final String DB_URL = "jdbc:sqlite:Users.db";
-	private static Connection connection;
+	private static final String USERS_DB_URL = "jdbc:sqlite:src/Users.db";
+	private static final String BOOKS_DB_URL = "jdbc:sqlite:src/Books.db";
+
+	private static Connection userConnection;
+	private static Connection bookConnection;
 
 	private DBConnection() {
 	}
 
 	public static Connection getConnection() throws SQLException {
-		if (connection == null || connection.isClosed()) {
-			connection = DriverManager.getConnection(DB_URL);
+		return getUserConnection();
+	}
+
+	public static Connection getUserConnection() throws SQLException {
+		if (userConnection == null || userConnection.isClosed()) {
+			userConnection = DriverManager.getConnection(USERS_DB_URL);
 		}
-		return connection;
+		return userConnection;
+	}
+
+	public static Connection getBookConnection() throws SQLException {
+		if (bookConnection == null || bookConnection.isClosed()) {
+			bookConnection = DriverManager.getConnection(BOOKS_DB_URL);
+		}
+		return bookConnection;
 	}
 }

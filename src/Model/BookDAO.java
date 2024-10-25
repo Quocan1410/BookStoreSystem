@@ -1,0 +1,174 @@
+package Model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+import Utils.DBConnection;
+
+public class BookDAO implements IBookDAO {
+	private static BookDAO instance;
+
+	private BookDAO() {
+		createBooksTable();
+		try {
+			if (getAllBooks().isEmpty()) {
+				populateInitialBooks();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public static BookDAO getInstance() {
+		if (instance == null) {
+			instance = new BookDAO();
+		}
+		return instance;
+	}
+
+	private void createBooksTable() {
+		String sql = """
+				    CREATE TABLE IF NOT EXISTS books (
+				        id INTEGER PRIMARY KEY AUTOINCREMENT,
+				        title TEXT NOT NULL,
+				        author TEXT NOT NULL,
+				        physical_copies INTEGER NOT NULL,
+				        sold_copies INTEGER NOT NULL,
+				        price REAL NOT NULL,
+				        image_path TEXT
+				    )
+				""";
+
+		try (Connection conn = DBConnection.getBookConnection(); Statement stmt = conn.createStatement()) {
+			stmt.execute(sql);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public boolean isBookExists(int bookId) throws SQLException {
+		String sql = "SELECT id FROM Books WHERE id = ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setInt(1, bookId);
+			try (ResultSet rs = pstmt.executeQuery()) {
+				return rs.next();
+			}
+		}
+	}
+
+	@Override
+	public void insertBook(Book book) throws SQLException {
+		String sql = "INSERT INTO books (title, author, physical_copies, sold_copies, price, image_path) "
+				+ "VALUES (?, ?, ?, ?, ?, ?)";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, book.getTitle());
+			pstmt.setString(2, book.getAuthor());
+			pstmt.setInt(3, book.getPhysicalCopies());
+			pstmt.setInt(4, book.getSoldCopies());
+			pstmt.setDouble(5, book.getPrices());
+			pstmt.setString(6, book.getImage());
+			pstmt.executeUpdate();
+		}
+	}
+
+	@Override
+	public void updateBook(Book book) throws SQLException {
+		String sql = "UPDATE books SET title=?, author=?, physical_copies=?, sold_copies=?, price=?, image_path=? "
+				+ "WHERE id=?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, book.getTitle());
+			pstmt.setString(2, book.getAuthor());
+			pstmt.setInt(3, book.getPhysicalCopies());
+			pstmt.setInt(4, book.getSoldCopies());
+			pstmt.setDouble(5, book.getPrices());
+			pstmt.setString(6, book.getImage());
+			pstmt.setInt(7, book.getBookID());
+			pstmt.executeUpdate();
+		}
+	}
+
+	@Override
+	public void deleteBook(Integer id) throws SQLException {
+		String sql = "DELETE FROM books WHERE id = ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setInt(1, id);
+			pstmt.executeUpdate();
+		}
+	}
+
+	@Override
+	public Book getBookById(Integer id) throws SQLException {
+		String sql = "SELECT * FROM books WHERE id = ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setInt(1, id);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				if (rs.next()) {
+					return extractBookFromResultSet(rs);
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public List<Book> getAllBooks() throws SQLException {
+		List<Book> books = new ArrayList<>();
+		String sql = "SELECT * FROM books";
+
+		try (Connection conn = DBConnection.getBookConnection();
+				Statement stmt = conn.createStatement();
+				ResultSet rs = stmt.executeQuery(sql)) {
+			while (rs.next()) {
+				books.add(extractBookFromResultSet(rs));
+			}
+		}
+		return books;
+	}
+
+	@Override
+	public void saveBookImage(Integer bookId, String imagePath) throws SQLException {
+		String sql = "UPDATE books SET image_path = ? WHERE id = ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, imagePath);
+			pstmt.setInt(2, bookId);
+			pstmt.executeUpdate();
+		}
+	}
+
+	private Book extractBookFromResultSet(ResultSet rs) throws SQLException {
+		return new Book(rs.getInt("id"), rs.getString("title"), rs.getString("author"), rs.getInt("physical_copies"),
+				rs.getInt("sold_copies"), rs.getDouble("price"), rs.getString("image_path"));
+	}
+
+	public void populateInitialBooks() {
+		List<Book> initialBooks = List.of(new Book(1, "Absolute Java", "Savitch", 10, 50, 142.0, null),
+				new Book(2, "JAVA: How to Program", "Deitel and Deitel", 100, 70, 475.0, null),
+				new Book(3, "Computing Concepts with JAVA 8 Essentials", "Horstman", 500, 89, 60.0, null),
+				new Book(4, "Java Software Solutions", "Lewis and Loftus", 500, 99, 12.0, null),
+				new Book(5, "Java Program Design", "Cohoon and Davidson", 2, 29, 86.0, null),
+				new Book(6, "Clean Code", "Robert Martin", 100, 45, 300.0, null),
+				new Book(7, "Gray Hat C#", "Brandon Perry", 300, 68, 178.0, null),
+				new Book(8, "Python Basics", "David Amos", 1000, 49, 79.0, null),
+				new Book(9, "Bayesian Statistics The Fun Way", "Will Kurt", 600, 42, 155.0, null));
+
+		for (Book book : initialBooks) {
+			try {
+				insertBook(book);
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+}

@@ -241,105 +241,104 @@ public class AdminController implements Initializable {
 
 	@FXML
 	public void addBook() {
-	    if (!validateInputs()) {
-	        return;
-	    }
+		if (!validateInputs()) {
+			return;
+		}
 
-	    try {
-	        // Kiểm tra ID trùng
-	        if (!inventory_bookID.getText().isEmpty()) {
-	            int bookId = Integer.parseInt(inventory_bookID.getText());
-	            if (bookDAO.isBookExists(bookId)) {
-	                AlertUtil.showError("ID already exists!");
-	                return;
-	            }
-	        }
+		try {
+			// Kiểm tra ID trùng
+			if (!inventory_bookID.getText().isEmpty()) {
+				int bookId = Integer.parseInt(inventory_bookID.getText());
+				if (bookDAO.isBookExists(bookId)) {
+					AlertUtil.showError("ID already exists!");
+					return;
+				}
+			}
 
-	        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-	        confirm.setTitle("Add Book");
-	        confirm.setHeaderText(null);
-	        confirm.setContentText("Add this book?");
+			Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+			confirm.setTitle("Add Book");
+			confirm.setHeaderText(null);
+			confirm.setContentText("Add this book?");
 
-	        if (confirm.showAndWait().get() == ButtonType.OK) {
-	            Book newBook = createBookFromInputs();
-	            bookDAO.insertBook(newBook);
-	            
-	            Alert success = new Alert(Alert.AlertType.INFORMATION);
-	            success.setTitle("Success");
-	            success.setHeaderText(null);
-	            success.setContentText("Book added!");
-	            success.showAndWait();
-	            
-	            clearFields();
-	            loadBooks();
-	        }
-	    } catch (SQLException e) {
-	        AlertUtil.showError("Error: " + e.getMessage());
-	    }
+			if (confirm.showAndWait().get() == ButtonType.OK) {
+				Book newBook = createBookFromInputs();
+				bookDAO.insertBook(newBook);
+
+				Alert success = new Alert(Alert.AlertType.INFORMATION);
+				success.setTitle("Success");
+				success.setHeaderText(null);
+				success.setContentText("Book added!");
+				success.showAndWait();
+
+				clearFields();
+				loadBooks();
+			}
+		} catch (SQLException e) {
+			AlertUtil.showError("Error: " + e.getMessage());
+		}
 	}
 
 	@FXML
 	public void updateBook() {
-	    if (!validateInputs() || inventory_bookID.getText().isEmpty()) {
-	        AlertUtil.showError("Select a book to update");
-	        return;
-	    }
+		if (!validateInputs() || inventory_bookID.getText().isEmpty()) {
+			AlertUtil.showError("Select a book to update");
+			return;
+		}
 
-	    try {
-	        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-	        confirm.setTitle("Update Book");
-	        confirm.setHeaderText(null);
-	        confirm.setContentText("Update this book?");
+		try {
+			Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+			confirm.setTitle("Update Book");
+			confirm.setHeaderText(null);
+			confirm.setContentText("Update this book?");
 
-	        if (confirm.showAndWait().get() == ButtonType.OK) {
-	            Book updatedBook = createBookFromInputs();
-	            bookDAO.updateBook(updatedBook);
-	            
-	            Alert success = new Alert(Alert.AlertType.INFORMATION);
-	            success.setTitle("Success");
-	            success.setHeaderText(null);
-	            success.setContentText("Book updated!");
-	            success.showAndWait();
-	            
-	            clearFields();
-	            loadBooks();
-	        }
-	    } catch (SQLException e) {
-	        AlertUtil.showError("Error: " + e.getMessage());
-	    }
+			if (confirm.showAndWait().get() == ButtonType.OK) {
+				Book updatedBook = createBookFromInputs();
+				bookDAO.updateBook(updatedBook);
+
+				Alert success = new Alert(Alert.AlertType.INFORMATION);
+				success.setTitle("Success");
+				success.setHeaderText(null);
+				success.setContentText("Book updated!");
+				success.showAndWait();
+
+				clearFields();
+				loadBooks();
+			}
+		} catch (SQLException e) {
+			AlertUtil.showError("Error: " + e.getMessage());
+		}
 	}
 
 	@FXML
 	public void deleteBook() {
-	    if (inventory_bookID.getText().isEmpty()) {
-	        AlertUtil.showError("Select a book to delete");
-	        return;
-	    }
+		if (inventory_bookID.getText().isEmpty()) {
+			AlertUtil.showError("Select a book to delete");
+			return;
+		}
 
-	    try {
-	        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-	        confirm.setTitle("Delete Book");
-	        confirm.setHeaderText(null);
-	        confirm.setContentText("Delete this book?");
+		try {
+			Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+			confirm.setTitle("Delete Book");
+			confirm.setHeaderText(null);
+			confirm.setContentText("Delete this book?");
 
-	        if (confirm.showAndWait().get() == ButtonType.OK) {
-	            Integer bookId = Integer.parseInt(inventory_bookID.getText());
-	            bookDAO.deleteBook(bookId);
-	            
-	            Alert success = new Alert(Alert.AlertType.INFORMATION);
-	            success.setTitle("Success");
-	            success.setHeaderText(null);
-	            success.setContentText("Book deleted!");
-	            success.showAndWait();
-	            
-	            clearFields();
-	            loadBooks();
-	        }
-	    } catch (SQLException e) {
-	        AlertUtil.showError("Error: " + e.getMessage());
-	    }
+			if (confirm.showAndWait().get() == ButtonType.OK) {
+				Integer bookId = Integer.parseInt(inventory_bookID.getText());
+				bookDAO.deleteBook(bookId);
+
+				Alert success = new Alert(Alert.AlertType.INFORMATION);
+				success.setTitle("Success");
+				success.setHeaderText(null);
+				success.setContentText("Book deleted!");
+				success.showAndWait();
+
+				clearFields();
+				loadBooks();
+			}
+		} catch (SQLException e) {
+			AlertUtil.showError("Error: " + e.getMessage());
+		}
 	}
-
 
 	@FXML
 	public void clearFields() {

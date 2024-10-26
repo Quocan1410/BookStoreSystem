@@ -1,7 +1,10 @@
-// File: Controller/AuthenticationController.java
 package Controller;
 
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,6 +19,7 @@ import javafx.stage.StageStyle;
 import Model.User;
 import Model.UserDAO;
 import Utils.AlertUtil;
+import Utils.DBConnection;
 
 public class AuthenticationController implements Initializable {
 	@FXML
@@ -54,32 +58,82 @@ public class AuthenticationController implements Initializable {
 
 	@FXML
 	public void signIn() {
-		String username = login_username.getText().trim();
-		String password = login_selectShowPassword.isSelected() ? login_showPassword.getText().trim()
-				: login_password.getText().trim();
+	    String username = login_username.getText().trim();
+	    String password = login_selectShowPassword.isSelected() ? 
+	                     login_showPassword.getText().trim() : 
+	                     login_password.getText().trim();
 
-		if (username.isEmpty() || password.isEmpty()) {
-			AlertUtil.showError("Please enter both username and password");
-			return;
-		}
+	    if (username.isEmpty() || password.isEmpty()) {
+	        AlertUtil.showError("Please enter both username and password");
+	        return;
+	    }
 
-		try {
-			if (userDAO.validateLogin(username, password)) {
-				login_btn.getScene().getWindow().hide();
+	    try {
+	        if (userDAO.validateLogin(username, password)) {
+	            // Show welcome message
+	            showWelcomeMessage(username);
+	            
+	            // Hide login window
+	            login_btn.getScene().getWindow().hide();
 
-				// Choose FXML based on user type
-				String fxmlPath = username.equals("admin") ? "/View/Fxml/admin.fxml" : "/View/Fxml/bookStore.fxml";
-				String cssPath = username.equals("admin") ? "/View/Styles/admin.css" : "/View/Styles/bookStore.css";
-				String title = username.equals("admin") ? "Admin Dashboard" : "Bookstore";
+	            // Choose FXML based on user type
+	            String fxmlPath = username.equals("admin") ? "/View/Fxml/admin.fxml" : "/View/Fxml/bookStore.fxml";
+	            String cssPath = username.equals("admin") ? "/View/Styles/admin.css" : "/View/Styles/bookStore.css";
+	            String title = username.equals("admin") ? "Admin Dashboard" : "Bookstore";
 
-				openNewScene(fxmlPath, cssPath, title);
-			} else {
-				AlertUtil.showError("Invalid username or password");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-			AlertUtil.showError("Error during login: " + e.getMessage());
-		}
+	            openNewScene(fxmlPath, cssPath, title);
+	        } else {
+	            AlertUtil.showError("Invalid username or password");
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        AlertUtil.showError("Error during login: " + e.getMessage());
+	    }
+	}
+
+	// Add this new method
+	private void showWelcomeMessage(String username) {
+	    try {
+	        User user = userDAO.getUserByUsername(username);
+	        if (user != null) {
+	            String welcomeMessage;
+	            if (username.equals("admin")) {
+	                welcomeMessage = "Welcome, Admin";
+	            } else {
+	                String fullName = user.getFirstName() + " " + user.getLastName();
+	                welcomeMessage = "Welcome, " + fullName;
+	            }
+	            
+	            Alert welcome = new Alert(Alert.AlertType.INFORMATION);
+	            welcome.setTitle("Welcome");
+	            welcome.setHeaderText(null);
+	            welcome.setContentText(welcomeMessage);
+	            welcome.showAndWait();
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
+
+	// Add this method to UserDAO class
+	public User getUserByUsername(String username) throws SQLException {
+	    String sql = "SELECT * FROM Users WHERE username = ?";
+	    try (Connection conn = DBConnection.getUserConnection();
+	         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setString(1, username);
+	        try (ResultSet rs = pstmt.executeQuery()) {
+	            if (rs.next()) {
+	                return new User(
+	                    rs.getString("username"),
+	                    rs.getString("password"),
+	                    rs.getString("email"),
+	                    rs.getString("firstName"),
+	                    rs.getString("lastName")
+	                );
+	            }
+	        }
+	    }
+	    return null;
 	}
 
 	private void openNewScene(String fxmlPath, String cssPath, String title) {

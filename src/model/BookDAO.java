@@ -138,12 +138,15 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public void saveBookImage(Integer bookId, String imagePath) throws SQLException {
-		String sql = "UPDATE books SET image_path = ? WHERE id = ?";
+		String sql = "UPDATE Books SET image_path = ? WHERE id = ?";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setString(1, imagePath);
 			pstmt.setInt(2, bookId);
-			pstmt.executeUpdate();
+			int result = pstmt.executeUpdate();
+			if (result != 1) {
+				throw new SQLException("Failed to update book image");
+			}
 		}
 	}
 
@@ -170,5 +173,34 @@ public class BookDAO implements IBookDAO {
 				e.printStackTrace();
 			}
 		}
+	}
+
+	public void updateBookImage(Integer bookId, String imagePath) throws SQLException {
+		String sql = "UPDATE Books SET image_path = ? WHERE id = ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, imagePath);
+			pstmt.setInt(2, bookId);
+			pstmt.executeUpdate();
+		}
+	}
+
+	public List<Book> getTopSellingBooks(int limit) throws SQLException {
+		List<Book> topBooks = new ArrayList<>();
+		String sql = "SELECT * FROM Books ORDER BY sold_copies DESC LIMIT ?";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+			pstmt.setInt(1, limit);
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				Book book = new Book(rs.getInt("id"), rs.getString("title"), rs.getString("author"),
+						rs.getInt("physical_copies"), rs.getInt("sold_copies"), rs.getDouble("price"),
+						rs.getString("image_path"));
+				topBooks.add(book);
+			}
+		}
+		return topBooks;
 	}
 }

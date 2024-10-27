@@ -2,6 +2,7 @@ package Controller;
 
 import Model.*;
 import Utils.AlertUtil;
+import Utils.ImageUtils;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,7 +17,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
-import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
@@ -229,13 +229,48 @@ public class AdminController implements Initializable {
 	public void importImage() {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Select Book Image");
-		fileChooser.getExtensionFilters().add(new ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg"));
+		fileChooser.getExtensionFilters()
+				.add(new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg"));
 
-		File file = fileChooser.showOpenDialog(inventory_imageView.getScene().getWindow());
-		if (file != null) {
-			imagePath = file.toURI().toString();
-			image = new Image(imagePath, 110, 143, false, true);
-			inventory_imageView.setImage(image);
+		File selectedFile = fileChooser.showOpenDialog(inventory_importBtn.getScene().getWindow());
+		if (selectedFile != null) {
+			try {
+				String bookId = inventory_bookID.getText();
+				if (bookId.isEmpty()) {
+					AlertUtil.showError("Please input Book ID first!");
+					return;
+				}
+
+				// Get current book to check existing image
+				Book currentBook = bookDAO.getBookById(Integer.parseInt(bookId));
+				if (currentBook != null && currentBook.getImage() != null) {
+					// Delete old image if exists
+					ImageUtils.deleteImage(currentBook.getImage());
+				}
+
+				// Save new image
+				String imagePath = ImageUtils.saveBookImage(selectedFile, Integer.parseInt(bookId));
+				System.out.println("Saved image path: " + imagePath); // Debug log
+
+				if (imagePath != null) {
+					// Update database
+					bookDAO.updateBookImage(Integer.parseInt(bookId), imagePath);
+
+					// Update UI
+					Image image = new Image(ImageUtils.getImageUrl(imagePath));
+					inventory_imageView.setImage(image);
+
+					// Refresh the book list to show updated image
+					loadBooks();
+
+					AlertUtil.showSuccess("Book image updated successfully!");
+				} else {
+					AlertUtil.showError("Failed to save image");
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+				AlertUtil.showError("Error updating book image: " + e.getMessage());
+			}
 		}
 	}
 

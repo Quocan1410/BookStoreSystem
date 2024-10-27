@@ -3,6 +3,7 @@
 <?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
 <?import java.lang.String?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
@@ -14,7 +15,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AdminController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.DashboardController">
    <children>
       <AnchorPane fx:id="admin_form" prefHeight="200.0" prefWidth="200.0">
          <children>
@@ -32,7 +33,7 @@
                               </Label>
                               <Button fx:id="closeBtn" layoutX="1064.0" layoutY="7.0" mnemonicParsing="false" onAction="#close" styleClass="close" stylesheets="@../Styles/dashboard.css">
                                  <graphic>
-                                    <FontAwesomeIcon fx:id="close_btn" glyphName="CLOSE" size="1.1em" text="" />
+                                    <FontAwesomeIcon glyphName="CLOSE" size="1.1em" text="" />
                                  </graphic>
                               </Button>
                            </children>
@@ -43,7 +44,7 @@
                <center>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0" styleClass="right-form" stylesheets="@../Styles/dashboard.css" BorderPane.alignment="CENTER">
                      <children>
-                        <AnchorPane fx:id="edit_form" layoutX="-357.0" layoutY="-28.0" prefHeight="554.4" prefWidth="853.6" stylesheets="@../Styles/editProfile.css" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="edit_form" layoutX="-357.0" layoutY="-28.0" prefHeight="554.4" prefWidth="853.6" stylesheets="@../Styles/dashboard.css" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <AnchorPane layoutX="14.0" layoutY="4.0" prefHeight="546.0" prefWidth="230.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
@@ -51,7 +52,7 @@
                                     <String fx:value="shadow" />
                                  </styleClass>
                                  <children>
-                                    <Circle layoutX="115.0" layoutY="88.0" radius="74.0" stroke="BLACK" strokeType="INSIDE" />
+                                    <Circle fx:id="userAvatar" layoutX="115.0" layoutY="88.0" radius="74.0" stroke="BLACK" strokeType="INSIDE" />
                                     <Button fx:id="import_btn" layoutX="70.0" layoutY="192.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Import" />
                                     <Button fx:id="editProfile_btn" alignment="CENTER" layoutX="14.0" layoutY="265.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="34.0" prefWidth="213.0" stylesheets="@../Styles/admin.css" text="   Edit Profile">
                                        <font>
@@ -329,19 +330,45 @@
                         </AnchorPane>
                         <AnchorPane fx:id="bookStore_form" layoutX="122.0" layoutY="63.0" prefHeight="554.4" prefWidth="853.6" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <AnchorPane layoutX="7.0" layoutY="5.0" prefHeight="546.0" prefWidth="527.0" stylesheets="@../Styles/admin.css">
-                                 <styleClass>
-                                    <String fx:value="white-bg" />
-                                    <String fx:value="shadow" />
-                                 </styleClass>
-                              </AnchorPane>
-                              <AnchorPane layoutX="546.0" layoutY="5.0" prefHeight="200.0" prefWidth="200.0" stylesheets="@../Styles/admin.css">
+                              <AnchorPane layoutX="14.0" layoutY="8.0" prefHeight="227.0" prefWidth="830.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
                                     <String fx:value="shadow" />
                                     <String fx:value="white-bg" />
                                  </styleClass>
+                                 <children>
+                                    <Label layoutX="32.0" layoutY="20.0" text="Book Name:">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="32.0" layoutY="70.0" text="Book Author:">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <ComboBox layoutX="149.0" layoutY="20.0" prefWidth="150.0" />
+                                    <ComboBox layoutX="149.0" layoutY="70.0" prefWidth="150.0" />
+                                    <Label layoutX="32.0" layoutY="114.0" text="Quantity:">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Button layoutX="237.0" layoutY="143.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="59.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Add" />
+                                    <Button layoutX="236.0" layoutY="186.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="62.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Delete" />
+                                    <Label layoutX="32.0" layoutY="157.0" text="Total Price(s):">
+                                       <font>
+                                          <Font size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER_RIGHT" layoutX="149.0" layoutY="161.0" prefHeight="20.0" prefWidth="54.0" text="\$0.0">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
                               </AnchorPane>
-                           </children></AnchorPane>
+                           </children>
+                        </AnchorPane>
                      </children>
                   </AnchorPane>
                </center>
@@ -357,7 +384,7 @@
                         <Line endX="131.6000213623047" endY="-1.52587890625E-5" layoutX="113.0" layoutY="200.0" startX="-101.80000305175781" startY="-1.52587890625E-5" />
                         <Button fx:id="logoutBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="105.0" layoutY="498.0" mnemonicParsing="false" onAction="#logout" styleClass="sign-out" stylesheets="@../Styles/dashboard.css">
                            <graphic>
-                              <FontAwesomeIcon fx:id="logout" glyphName="SIGN_OUT" size="2em" text="" />
+                              <FontAwesomeIcon glyphName="SIGN_OUT" size="2em" text="" />
                            </graphic>
                         </Button>
                         <Button fx:id="dashboard_btn" alignment="CENTER" layoutX="13.0" layoutY="217.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="232.0" stylesheets="@../Styles/admin.css" text="   Dashboard">
@@ -372,7 +399,7 @@
                               <String fx:value="selected" />
                            </styleClass>
                         </Button>
-                        <Button fx:id="inventory_btn" alignment="CENTER" layoutX="13.0" layoutY="271.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="232.0" stylesheets="@../Styles/admin.css" text="   Book Store">
+                        <Button fx:id="bookStore_btn" alignment="CENTER" layoutX="13.0" layoutY="271.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="232.0" stylesheets="@../Styles/admin.css" text="   Book Store">
                            <font>
                               <Font name="System Bold" size="14.0" />
                            </font>
@@ -384,24 +411,12 @@
                               <String fx:value="selected" />
                            </styleClass>
                         </Button>
-                        <Button fx:id="customers_btn" alignment="CENTER" layoutX="13.0" layoutY="326.0" lineSpacing="1.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="232.0" stylesheets="@../Styles/admin.css" text="   Shopping Cart">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <graphic>
-                              <FontAwesomeIcon glyphName="SHOPPING_CART" size="1.6em" />
-                           </graphic>
-                           <styleClass>
-                              <String fx:value="admin_nav-btn" />
-                              <String fx:value="selected" />
-                           </styleClass>
-                        </Button>
                         <Label fx:id="username" alignment="TOP_CENTER" layoutX="10.0" layoutY="118.0" prefHeight="27.0" prefWidth="232.0" text="Admin">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>
                         </Label>
-                        <Button fx:id="edit_btn" layoutX="84.0" layoutY="156.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="84.0" text=" Edit">
+                        <Button fx:id="edit_btn" layoutX="84.0" layoutY="156.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="26.0" prefWidth="84.0" text=" Edit">
                            <font>
                               <Font name="System Bold" size="14.0" />
                            </font>

@@ -77,8 +77,8 @@ public class AuthenticationController implements Initializable {
 	            login_btn.getScene().getWindow().hide();
 
 	            // Choose FXML based on user type
-	            String fxmlPath = username.equals("admin") ? "/View/Fxml/admin.fxml" : "/View/Fxml/bookStore.fxml";
-	            String cssPath = username.equals("admin") ? "/View/Styles/admin.css" : "/View/Styles/bookStore.css";
+	            String fxmlPath = username.equals("admin") ? "/View/Fxml/admin.fxml" : "/View/Fxml/dashboard.fxml";
+	            String cssPath = username.equals("admin") ? "/View/Styles/admin.css" : "/View/Styles/dashboard.css";
 	            String title = username.equals("admin") ? "Admin Dashboard" : "Bookstore";
 
 	            openNewScene(fxmlPath, cssPath, title);

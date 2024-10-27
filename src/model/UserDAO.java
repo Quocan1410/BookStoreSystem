@@ -188,4 +188,28 @@ public class UserDAO {
 			return 0;
 		}
 	}
+
+	public void updateUserAvatar(String username, String avatarPath) throws SQLException {
+		String sql = "UPDATE Users SET avatar_path = ? WHERE username = ?";
+
+		try (Connection conn = DBConnection.getUserConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, avatarPath);
+			pstmt.setString(2, username);
+			pstmt.executeUpdate();
+		}
+	}
+
+	public String getUserAvatar(String username) throws SQLException {
+		String sql = "SELECT avatar_path FROM Users WHERE username = ?";
+
+		try (Connection conn = DBConnection.getUserConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, username);
+			try (ResultSet rs = pstmt.executeQuery()) {
+				if (rs.next()) {
+					return rs.getString("avatar_path");
+				}
+			}
+		}
+		return null;
+	}
 }

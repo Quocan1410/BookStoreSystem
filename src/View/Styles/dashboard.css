@@ -73,6 +73,69 @@
 	-fx-background-radius: 0 ;
 }
 
+.shadow {
+	-fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 8, 0, 0, 0);
+}
+
+.white-bg {
+	-fx-background-color: #fff;
+	-fx-background-radius: 8px;
+}
+
+.crud-btn {
+	-fx-background-radius: 4px;
+	-fx-cursor: hand;
+	-fx-background-color: #000;
+	-fx-text-fill: #fff;
+	-fx-font-size: 12px;
+	-fx-font-weight: bold;
+}
+
+.crud-btn:hover {
+	-fx-background-color: #454545;
+	-fx-font-weight: bold;
+}
+
+.table-view {
+	-fx-background-color: transparent;
+	-fx-border-color: linear-gradient(to top right, #3c2c21, #93773e);
+	-fx-border-radius: 8px;
+	-fx-border-width: 2px;
+	-fx-padding: 0px;
+}
+
+.table-view .table-column {
+	-fx-alginment: CENTER;
+}
+
+.table-view .column-header-background {
+	-fx-background-color: #dcdcdc;
+	-fx-background-radius: 8px 8px 0px 0px;
+	-fx-background-insets: 0 0 0 0;
+}
+
+.table-view .column-header{
+	-fx-background-color: transparent;
+	-fx-size: 40px;
+}
+
+.selected:hover {
+	-fx-background-color: #dcdcdc;
+}
+
+.admin_nav-btn {
+	-fx-background-color: transparent;
+	-fx-cursor: hand;
+	-fx-text-fill: #000;
+	-fx-alignment: CENTER-LEFT;
+}
+
+.selected-border {
+	-fx-border-color: #000;
+	-fx-border-width: 0 2 0 0;
+}
+
+
 
 
 

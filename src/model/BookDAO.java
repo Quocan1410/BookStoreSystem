@@ -33,14 +33,15 @@ public class BookDAO implements IBookDAO {
 
 	private void createBooksTable() {
 		String sql = """
-				    CREATE TABLE IF NOT EXISTS books (
+				    CREATE TABLE IF NOT EXISTS Books (
 				        id INTEGER PRIMARY KEY,
 				        title TEXT NOT NULL,
 				        author TEXT NOT NULL,
 				        physical_copies INTEGER NOT NULL,
 				        sold_copies INTEGER NOT NULL,
-				        price REAL NOT NULL);
-				""";
+				        price REAL NOT NULL,
+				        image_path TEXT);
+					""";
 
 		try (Connection conn = DBConnection.getBookConnection(); Statement stmt = conn.createStatement()) {
 			stmt.execute(sql);
@@ -62,7 +63,7 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public void insertBook(Book book) throws SQLException {
-		String sql = "INSERT INTO books (title, author, physical_copies, sold_copies, price, image_path) "
+		String sql = "INSERT INTO Books (title, author, physical_copies, sold_copies, price, image_path) "
 				+ "VALUES (?, ?, ?, ?, ?, ?)";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -78,7 +79,7 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public void updateBook(Book book) throws SQLException {
-		String sql = "UPDATE books SET title=?, author=?, physical_copies=?, sold_copies=?, price=?, image_path=? "
+		String sql = "UPDATE Books SET title=?, author=?, physical_copies=?, sold_copies=?, price=?, image_path=? "
 				+ "WHERE id=?";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -95,7 +96,7 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public void deleteBook(Integer id) throws SQLException {
-		String sql = "DELETE FROM books WHERE id = ?";
+		String sql = "DELETE FROM Books WHERE id = ?";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setInt(1, id);
@@ -105,7 +106,7 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public Book getBookById(Integer id) throws SQLException {
-		String sql = "SELECT * FROM books WHERE id = ?";
+		String sql = "SELECT * FROM Books WHERE id = ?";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setInt(1, id);
@@ -121,17 +122,17 @@ public class BookDAO implements IBookDAO {
 
 	@Override
 	public List<Book> getAllBooks() throws SQLException {
-		List<Book> books = new ArrayList<>();
-		String sql = "SELECT * FROM books";
+		List<Book> Books = new ArrayList<>();
+		String sql = "SELECT * FROM Books";
 
 		try (Connection conn = DBConnection.getBookConnection();
 				Statement stmt = conn.createStatement();
 				ResultSet rs = stmt.executeQuery(sql)) {
 			while (rs.next()) {
-				books.add(extractBookFromResultSet(rs));
+				Books.add(extractBookFromResultSet(rs));
 			}
 		}
-		return books;
+		return Books;
 	}
 
 	@Override
@@ -200,5 +201,89 @@ public class BookDAO implements IBookDAO {
 			}
 		}
 		return topBooks;
+	}
+
+	public List<String> getAllAuthors() throws SQLException {
+		List<String> authors = new ArrayList<>();
+		String sql = "SELECT DISTINCT author FROM Books ORDER BY author";
+		try (Connection conn = DBConnection.getBookConnection();
+				Statement stmt = conn.createStatement();
+				ResultSet rs = stmt.executeQuery(sql)) {
+			while (rs.next()) {
+				authors.add(rs.getString("author"));
+			}
+		}
+		return authors;
+	}
+
+	public List<String> getAllTitles() throws SQLException {
+		List<String> titles = new ArrayList<>();
+		String sql = "SELECT DISTINCT title FROM Books ORDER BY title";
+		try (Connection conn = DBConnection.getBookConnection();
+				Statement stmt = conn.createStatement();
+				ResultSet rs = stmt.executeQuery(sql)) {
+			while (rs.next()) {
+				titles.add(rs.getString("title"));
+			}
+		}
+		return titles;
+	}
+
+	public List<String> getBookTitlesByAuthor(String author) throws SQLException {
+		List<String> titles = new ArrayList<>();
+		String sql = "SELECT title FROM Books WHERE author = ? ORDER BY title";
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, author);
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				titles.add(rs.getString("title"));
+			}
+		}
+		return titles;
+	}
+
+	public List<String> getAuthorsByBookTitle(String title) throws SQLException {
+		List<String> authors = new ArrayList<>();
+		String sql = "SELECT author FROM Books WHERE title = ? ORDER BY author";
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, title);
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				authors.add(rs.getString("author"));
+			}
+		}
+		return authors;
+	}
+
+	public boolean checkAvailability(Integer bookId, Integer requestedQuantity) throws SQLException {
+		String sql = """
+				    SELECT (physical_copies - sold_copies) as available
+				    FROM Books WHERE id = ?
+				""";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setInt(1, bookId);
+			ResultSet rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				int available = rs.getInt("available");
+				return available >= requestedQuantity;
+			}
+		}
+		return false;
+	}
+
+	public void updateStock(Integer bookId, Integer quantity) throws SQLException {
+		String sql = """
+				    UPDATE Books
+				    SET sold_copies = sold_copies + ?
+				    WHERE id = ?
+				""";
+
+		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setInt(1, quantity);
+			pstmt.setInt(2, bookId);
+			pstmt.executeUpdate();
+		}
 	}
 }

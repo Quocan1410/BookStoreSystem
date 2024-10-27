@@ -25,12 +25,31 @@ public class DatabaseInitializer {
 			createBooksTable();
 			createOrdersTable();
 			createPaymentTable();
+			createShoppingCartTable();
 			initializeDefaultAdmin();
 			initializeDefaultBooks();
 			System.out.println("Database initialization completed successfully!");
 		} catch (SQLException e) {
 			System.err.println("Error initializing database: " + e.getMessage());
 			e.printStackTrace();
+		}
+	}
+
+	private void createShoppingCartTable() throws SQLException {
+		String sql = """
+				    CREATE TABLE IF NOT EXISTS ShoppingCart (
+				        id INTEGER PRIMARY KEY,
+				        username VARCHAR(100) NOT NULL,
+				        book_id INTEGER NOT NULL,
+				        quantity INTEGER NOT NULL,
+				        added_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+				        FOREIGN KEY (username) REFERENCES Users(username),
+				        FOREIGN KEY (book_id) REFERENCES Books(id)
+				    )
+				""";
+
+		try (Connection conn = DBConnection.getUserConnection(); Statement stmt = conn.createStatement()) {
+			stmt.execute(sql);
 		}
 	}
 
@@ -174,8 +193,9 @@ public class DatabaseInitializer {
 	public void resetDatabase() throws SQLException {
 		try (Connection conn = DBConnection.getUserConnection(); Statement stmt = conn.createStatement()) {
 			// Drop all tables
-			stmt.execute("DROP TABLE IF EXISTS Payments");
+			stmt.execute("DROP TABLE IF EXISTS ShoppingCart");
 			stmt.execute("DROP TABLE IF EXISTS Orders");
+			stmt.execute("DROP TABLE IF EXISTS Payments");
 			stmt.execute("DROP TABLE IF EXISTS Users");
 		}
 

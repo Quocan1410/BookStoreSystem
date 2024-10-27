@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class DBConnection {
 	private static final String USERS_DB_URL = "jdbc:sqlite:src/Database/Users.db";
-	private static final String BOOKS_DB_URL = "jdbc:sqlite:src/Database/Books.db";
+	private static final String BOOKS_DB_URL = "jdbc:sqlite:src/Database/Users.db";
 
 	private static Connection userConnection;
 	private static Connection bookConnection;

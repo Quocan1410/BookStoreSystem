@@ -44,7 +44,8 @@ public class DashboardController implements Initializable {
 	private ImageView book1_image, book2_image, book3_image, book4_image, book5_image;
 
 	@FXML
-	private Label book1_name, book2_name, book3_name, book4_name, book5_name;
+	private Label book1_name, book2_name, book3_name, book4_name, book5_name, book1_author, book2_author, book3_author,
+			book4_author, book5_author, book1_num, book2_num, book3_num, book4_num, book5_num;
 
 	@FXML
 	private Label username, cardName, cardNum, expDate, cvv;
@@ -365,37 +366,63 @@ public class DashboardController implements Initializable {
 		bookStore_btn.setStyle(DEFAULT_STYLE);
 	}
 
+//	private void loadTopBooks() {
+//		try {
+//			List<Book> topBooks = bookDAO.getTopSellingBooks(5);
+//
+//			ImageView[] bookImages = { book1_image, book2_image, book3_image, book4_image, book5_image };
+//			Label[] bookNames = { book1_name, book2_name, book3_name, book4_name, book5_name };
+//
+//			for (int i = 0; i < 5; i++) {
+//				bookImages[i].setImage(null);
+//				bookNames[i].setText("");
+//			}
+//
+//			for (int i = 0; i < topBooks.size() && i < 5; i++) {
+//				Book book = topBooks.get(i);
+//				bookNames[i].setText(book.getTitle());
+//
+//				if (book.getImage() != null && !book.getImage().isEmpty()) {
+//					try {
+//						String imageUrl = ImageUtils.getImageUrl(book.getImage());
+//						Image image = new Image(imageUrl, bookImages[i].getFitWidth(), bookImages[i].getFitHeight(),
+//								true, true);
+//						bookImages[i].setImage(image);
+//					} catch (Exception e) {
+//						System.err.println("Error loading image for book: " + book.getTitle());
+//						e.printStackTrace();
+//					}
+//				} else {
+//				}
+//			}
+//		} catch (SQLException e) {
+//			e.printStackTrace();
+//			AlertUtil.showError("Error loading top books: " + e.getMessage());
+//		}
+//	}
+
+	// Trong DashboardController.java
 	private void loadTopBooks() {
 		try {
 			List<Book> topBooks = bookDAO.getTopSellingBooks(5);
 
-			ImageView[] bookImages = { book1_image, book2_image, book3_image, book4_image, book5_image };
-			Label[] bookNames = { book1_name, book2_name, book3_name, book4_name, book5_name };
+			Label[] nameLabels = { book1_name, book2_name, book3_name, book4_name, book5_name };
+			Label[] authorLabels = { book1_author, book2_author, book3_author, book4_author, book5_author };
+			Label[] numLabels = { book1_num, book2_num, book3_num, book4_num, book5_num };
 
 			for (int i = 0; i < 5; i++) {
-				bookImages[i].setImage(null);
-				bookNames[i].setText("");
+				nameLabels[i].setText("");
+				authorLabels[i].setText("");
+				numLabels[i].setText("");
 			}
 
 			for (int i = 0; i < topBooks.size() && i < 5; i++) {
 				Book book = topBooks.get(i);
-				bookNames[i].setText(book.getTitle());
-
-				if (book.getImage() != null && !book.getImage().isEmpty()) {
-					try {
-						String imageUrl = ImageUtils.getImageUrl(book.getImage());
-						Image image = new Image(imageUrl, bookImages[i].getFitWidth(), bookImages[i].getFitHeight(),
-								true, true);
-						bookImages[i].setImage(image);
-					} catch (Exception e) {
-						System.err.println("Error loading image for book: " + book.getTitle());
-						e.printStackTrace();
-					}
-				} else {
-				}
+				nameLabels[i].setText(book.getTitle());
+				authorLabels[i].setText(book.getAuthor());
+				numLabels[i].setText("Sold: " + book.getSoldCopies());
 			}
 		} catch (SQLException e) {
-			e.printStackTrace();
 			AlertUtil.showError("Error loading top books: " + e.getMessage());
 		}
 	}

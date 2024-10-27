@@ -43,7 +43,7 @@ public class DatabaseInitializer {
 				        email VARCHAR(100),
 				        firstName VARCHAR(100),
 				        lastName VARCHAR(100),
-                        avatar_path TEXT
+				                    avatar_path TEXT
 				    )
 				""";
 
@@ -90,24 +90,23 @@ public class DatabaseInitializer {
 	}
 
 	private void createPaymentTable() throws SQLException {
-        String sql = """
-                    CREATE TABLE IF NOT EXISTS Payments (
-                        id INTEGER PRIMARY KEY,
-                        username VARCHAR(100) NOT NULL UNIQUE,
-                        card_name VARCHAR(100),
-                        card_number VARCHAR(16),
-                        expiration_date VARCHAR(5),
-                        cvv VARCHAR(3),
-                        FOREIGN KEY (username) REFERENCES Users(username)
-                    )
-                """;
+		String sql = """
+				    CREATE TABLE IF NOT EXISTS Payments (
+				        id INTEGER PRIMARY KEY,
+				        username VARCHAR(100) NOT NULL UNIQUE,
+				        card_name VARCHAR(100),
+				        card_number VARCHAR(16),
+				        expiration_date VARCHAR(5),
+				        cvv VARCHAR(3),
+				        FOREIGN KEY (username) REFERENCES Users(username)
+				    )
+				""";
 
-        try (Connection conn = DBConnection.getUserConnection(); 
-             Statement stmt = conn.createStatement()) {
-            stmt.execute(sql);
-        }
-    }
-	
+		try (Connection conn = DBConnection.getUserConnection(); Statement stmt = conn.createStatement()) {
+			stmt.execute(sql);
+		}
+	}
+
 	private void initializeDefaultAdmin() throws SQLException {
 		String checkSql = "SELECT username FROM Users WHERE username = ?";
 		try (Connection conn = DBConnection.getUserConnection();

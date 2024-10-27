@@ -6,8 +6,10 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
@@ -231,7 +233,7 @@
                               </AnchorPane>
                            </children>
                         </AnchorPane>
-                        <AnchorPane fx:id="dashboard_form" prefHeight="554.4" prefWidth="853.6" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="dashboard_form" prefHeight="554.4" prefWidth="853.6" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <Label alignment="BOTTOM_CENTER" layoutX="41.0" layoutY="5.0" prefHeight="30.0" prefWidth="798.0" text="Top 5 best selling products">
                                  <font>
@@ -246,10 +248,19 @@
                                  <children>
                                     <AnchorPane fx:id="top5_selling" layoutX="33.0" layoutY="14.0" prefHeight="214.0" prefWidth="179.0" stylesheets="@../Styles/admin.css">
                                        <children>
-                                          <ImageView fx:id="book1_image" fitHeight="173.0" fitWidth="167.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true" styleClass="shadow" />
-                                          <Label fx:id="book1_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                          <Label fx:id="book1_name" alignment="BOTTOM_CENTER" layoutX="3.0" layoutY="139.0" prefHeight="23.0" prefWidth="176.0" text="Label">
                                              <font>
                                                 <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book1_author" alignment="BOTTOM_CENTER" layoutX="3.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book1_num" alignment="BASELINE_CENTER" layoutX="3.0" layoutY="22.0" prefHeight="102.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -260,10 +271,19 @@
                                     </AnchorPane>
                                     <AnchorPane fx:id="top5_selling" layoutX="33.0" layoutY="257.0" prefHeight="214.0" prefWidth="179.0" stylesheets="@../Styles/admin.css">
                                        <children>
-                                          <ImageView fx:id="book2_image" fitHeight="173.0" fitWidth="167.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true" styleClass="shadow" />
-                                          <Label fx:id="book2_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                          <Label fx:id="book2_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="145.0" prefHeight="23.0" prefWidth="176.0" text="Label">
                                              <font>
                                                 <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book2_author" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book2_num" alignment="BASELINE_CENTER" layoutX="2.0" layoutY="33.0" prefHeight="96.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -274,10 +294,19 @@
                                     </AnchorPane>
                                     <AnchorPane fx:id="top5_selling" layoutX="613.0" layoutY="8.0" prefHeight="214.0" prefWidth="179.0" stylesheets="@../Styles/admin.css">
                                        <children>
-                                          <ImageView fx:id="book4_image" fitHeight="173.0" fitWidth="167.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true" styleClass="shadow" />
-                                          <Label fx:id="book4_name" alignment="BOTTOM_CENTER" layoutX="1.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                          <Label fx:id="book4_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="143.0" prefHeight="23.0" prefWidth="176.0" text="Label">
                                              <font>
                                                 <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book4_author" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book4_num" alignment="BASELINE_CENTER" layoutX="3.0" layoutY="14.0" prefHeight="120.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -288,10 +317,19 @@
                                     </AnchorPane>
                                     <AnchorPane fx:id="top5_selling" layoutX="613.0" layoutY="257.0" prefHeight="214.0" prefWidth="179.0" stylesheets="@../Styles/admin.css">
                                        <children>
-                                          <ImageView fx:id="book5_image" fitHeight="173.0" fitWidth="167.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true" styleClass="shadow" />
-                                          <Label fx:id="book5_name" alignment="BOTTOM_CENTER" layoutX="3.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                          <Label fx:id="book5_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="143.0" prefHeight="23.0" prefWidth="176.0" text="Label">
                                              <font>
                                                 <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book5_author" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book5_num" alignment="BASELINE_CENTER" layoutX="2.0" layoutY="14.0" prefHeight="121.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -302,10 +340,19 @@
                                     </AnchorPane>
                                     <AnchorPane fx:id="top5_selling" layoutX="326.0" layoutY="101.0" prefHeight="214.0" prefWidth="179.0" stylesheets="@../Styles/admin.css">
                                        <children>
-                                          <ImageView fx:id="book3_image" fitHeight="173.0" fitWidth="167.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true" styleClass="shadow" />
-                                          <Label fx:id="book3_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                          <Label fx:id="book3_name" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="143.0" prefHeight="23.0" prefWidth="176.0" text="Label">
                                              <font>
                                                 <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book3_author" alignment="BOTTOM_CENTER" layoutX="2.0" layoutY="176.0" prefHeight="23.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="book3_num" alignment="BASELINE_CENTER" layoutX="2.0" layoutY="19.0" prefHeight="110.0" prefWidth="176.0" text="Label">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -328,7 +375,7 @@
                               <FontAwesomeIcon glyphName="STAR" layoutX="579.0" layoutY="25.0" size="1.2em" />
                            </children>
                         </AnchorPane>
-                        <AnchorPane fx:id="bookStore_form" layoutX="122.0" layoutY="63.0" prefHeight="554.4" prefWidth="853.6" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <AnchorPane fx:id="bookStore_form" layoutX="122.0" layoutY="63.0" prefHeight="554.4" prefWidth="853.6" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
                               <AnchorPane layoutX="14.0" layoutY="8.0" prefHeight="227.0" prefWidth="830.0" stylesheets="@../Styles/admin.css">
                                  <styleClass>
@@ -346,27 +393,44 @@
                                           <Font name="System Bold" size="16.0" />
                                        </font>
                                     </Label>
-                                    <ComboBox layoutX="149.0" layoutY="20.0" prefWidth="150.0" />
-                                    <ComboBox layoutX="149.0" layoutY="70.0" prefWidth="150.0" />
+                                    <ComboBox fx:id="bookName_choose" layoutX="149.0" layoutY="20.0" prefWidth="150.0" />
+                                    <ComboBox fx:id="bookAuthor_choose" layoutX="149.0" layoutY="70.0" prefWidth="150.0" />
                                     <Label layoutX="32.0" layoutY="114.0" text="Quantity:">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
                                     </Label>
-                                    <Button layoutX="237.0" layoutY="143.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="59.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Add" />
-                                    <Button layoutX="236.0" layoutY="186.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="62.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Delete" />
+                                    <Button fx:id="addBtn" layoutX="353.0" layoutY="46.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="59.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Add" />
+                                    <Button fx:id="deleteBtn" layoutX="352.0" layoutY="100.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="62.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Delete" />
                                     <Label layoutX="32.0" layoutY="157.0" text="Total Price(s):">
                                        <font>
                                           <Font size="16.0" />
                                        </font>
                                     </Label>
-                                    <Label alignment="CENTER_RIGHT" layoutX="149.0" layoutY="161.0" prefHeight="20.0" prefWidth="54.0" text="\$0.0">
+                                    <Label fx:id="totalPrices" alignment="CENTER_RIGHT" layoutX="149.0" layoutY="161.0" prefHeight="20.0" prefWidth="54.0" text="\$0.0">
                                        <font>
                                           <Font size="14.0" />
                                        </font>
                                     </Label>
+                                    <Button fx:id="paymentBtn" layoutX="217.0" layoutY="181.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="114.0" styleClass="crud-btn" stylesheets="@../Styles/dashboard.css" text="Payment" />
+                                    <AnchorPane layoutX="481.0" prefHeight="229.0" prefWidth="350.0">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="CART_PLUS" layoutX="64.0" layoutY="194.0" size="20em" />
+                                       </children>
+                                    </AnchorPane>
+                                    <Spinner fx:id="quanity" layoutX="149.0" layoutY="115.0" prefHeight="28.0" prefWidth="149.0" />
+                                    <Button fx:id="exportBtn" layoutX="354.0" layoutY="181.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="115.0" styleClass="crud-btn" stylesheets="@../Styles/admin.css" text="Export Orders" />
                                  </children>
                               </AnchorPane>
+                              <TableView fx:id="cartTableView" layoutX="14.0" layoutY="246.0" prefHeight="301.0" prefWidth="830.0">
+                                 <columns>
+                                    <TableColumn fx:id="cart_col_title" prefWidth="150.4000301361084" text="Book Name" />
+                                    <TableColumn fx:id="cart_col_author" prefWidth="150.4000301361084" text="Author" />
+                                    <TableColumn fx:id="cart_col_quantity" prefWidth="211.99996948242188" text="Quantity" />
+                                    <TableColumn fx:id="cart_col_price" prefWidth="140.7999267578125" text="Price(s)" />
+                                    <TableColumn fx:id="cart_col_purchasedDate" prefWidth="173.60015869140625" text="Purchased Date" />
+                                 </columns>
+                              </TableView>
                            </children>
                         </AnchorPane>
                      </children>

@@ -39,9 +39,7 @@ public class BookDAO implements IBookDAO {
 				        author TEXT NOT NULL,
 				        physical_copies INTEGER NOT NULL,
 				        sold_copies INTEGER NOT NULL,
-				        price REAL NOT NULL,
-				        image_path TEXT
-				    )
+				        price REAL NOT NULL);
 				""";
 
 		try (Connection conn = DBConnection.getBookConnection(); Statement stmt = conn.createStatement()) {

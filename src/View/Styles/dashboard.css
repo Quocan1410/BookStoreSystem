@@ -58,6 +58,20 @@
 	-fx-background-color: #dfdfdf;
 }
 
+.round {
+	-fx-border-radius: 50%;
+}
+
+.oneline {
+	-fx-border-color: #000;
+	-fx-border-width: 0 0 0 2;
+}
+
+.text-field {
+	-fx-padding: 3px 3px 3px 5px;
+	-fx-background-insets: 0, 0 0 1 0 ;
+	-fx-background-radius: 0 ;
+}
 
 
 

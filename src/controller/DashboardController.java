@@ -186,6 +186,54 @@ public class DashboardController implements Initializable {
 			AlertUtil.showError("Error loading book choices: " + e.getMessage());
 		}
 	}
+//
+//	@FXML
+//	private void handleAddToCart() {
+//		String selectedTitle = bookName_choose.getValue();
+//
+//		if (selectedTitle == null) {
+//			AlertUtil.showError("Please select a book");
+//			return;
+//		}
+//
+//		int quantityValue;
+//		try {
+//			quantityValue = Integer.parseInt(quantity.getText());
+//			if (quantityValue <= 0) {
+//				AlertUtil.showError("Quantity must be greater than 0");
+//				return;
+//			}
+//		} catch (NumberFormatException e) {
+//			AlertUtil.showError("Please enter a valid quantity");
+//			return;
+//		}
+//
+//		try {
+//			List<Book> books = bookDAO.getAllBooks().stream().filter(b -> b.getTitle().equals(selectedTitle))
+//					.collect(Collectors.toList());
+//
+//			if (books.isEmpty()) {
+//				AlertUtil.showError("Book not found");
+//				return;
+//			}
+//
+//			Book selectedBook = books.get(0);
+//
+//			if (!bookDAO.checkAvailability(selectedBook.getBookID(), quantityValue)) {
+//				AlertUtil.showError("Not enough copies available");
+//				return;
+//			}
+//
+//			cartDAO.addToCart(currentUser.getUsername(), selectedBook.getBookID(), quantityValue);
+//			loadCartItems();
+//			updateTotalPrice();
+//			quantity.setText("1");
+//			AlertUtil.showSuccess("Book added to cart");
+//
+//		} catch (SQLException e) {
+//			AlertUtil.showError("Error adding to cart: " + e.getMessage());
+//		}
+//	}
 
 	@FXML
 	private void handleAddToCart() {
@@ -219,8 +267,10 @@ public class DashboardController implements Initializable {
 
 			Book selectedBook = books.get(0);
 
-			if (!bookDAO.checkAvailability(selectedBook.getBookID(), quantityValue)) {
-				AlertUtil.showError("Not enough copies available");
+			// Kiểm tra số lượng physical copies
+			if (quantityValue > selectedBook.getPhysicalCopies()) {
+				AlertUtil.showError("Cannot add more books than physical copies available. " + "Available copies: "
+						+ selectedBook.getPhysicalCopies());
 				return;
 			}
 
@@ -255,43 +305,42 @@ public class DashboardController implements Initializable {
 
 	@FXML
 	private void handlePayment() {
-	    try (Connection conn = DBConnection.getUserConnection()) {
-	        if (!cartDAO.validateCartItems(currentUser.getUsername(), conn)) {
-	            AlertUtil.showError("Some items in your cart are no longer available.");
-	            return;
-	        }
+		try (Connection conn = DBConnection.getUserConnection()) {
+			if (!cartDAO.validateCartItems(currentUser.getUsername(), conn)) {
+				AlertUtil.showError("Some items in your cart are no longer available.");
+				return;
+			}
 
-	        double total = cartDAO.calculateTotal(currentUser.getUsername());
-	        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-	        confirm.setTitle("Confirm Purchase");
-	        confirm.setHeaderText("Total Amount: $" + String.format("%.2f", total));
-	        confirm.setContentText("Do you want to proceed with the purchase?");
+			double total = cartDAO.calculateTotal(currentUser.getUsername());
+			Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+			confirm.setTitle("Confirm Purchase");
+			confirm.setHeaderText("Total Amount: $" + String.format("%.2f", total));
+			confirm.setContentText("Do you want to proceed with the purchase?");
 
-	        if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-	            Payment payment = paymentDAO.getPaymentInfo(currentUser.getUsername());
-	            if (payment == null) {
-	                AlertUtil.showError("Please add payment information before checkout.");
-	                return;
-	            }
+			if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+				Payment payment = paymentDAO.getPaymentInfo(currentUser.getUsername());
+				if (payment == null) {
+					AlertUtil.showError("Please add payment information before checkout.");
+					return;
+				}
 
-	            if (!validatePaymentInfo(payment)) {
-	                return;
-	            }
+				if (!validatePaymentInfo(payment)) {
+					return;
+				}
 
-	            cartDAO.processCheckout(currentUser.getUsername());
-	            loadCartItems();
-	            updateTotalPrice();
-	            AlertUtil.showSuccess("Payment successful!");
-	        }
-	    } catch (SQLException e) {
-	        AlertUtil.showError("Database error during checkout: " + e.getMessage());
-	        e.printStackTrace(); // Log for debugging
-	    } catch (Exception e) {
-	        AlertUtil.showError("An unexpected error occurred: " + e.getMessage());
-	        e.printStackTrace(); // Log for debugging
-	    }
+				cartDAO.processCheckout(currentUser.getUsername());
+				loadCartItems();
+				updateTotalPrice();
+				AlertUtil.showSuccess("Payment successful!");
+			}
+		} catch (SQLException e) {
+			AlertUtil.showError("Database error during checkout: " + e.getMessage());
+			e.printStackTrace(); // Log for debugging
+		} catch (Exception e) {
+			AlertUtil.showError("An unexpected error occurred: " + e.getMessage());
+			e.printStackTrace(); // Log for debugging
+		}
 	}
-
 
 	private boolean validatePaymentInfo(Payment payment) {
 		// Validate card name

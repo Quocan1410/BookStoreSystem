@@ -41,35 +41,110 @@ public class CartDAO {
 			System.out.println("ShoppingCart table created or already exists");
 		}
 	}
+//
+//	public void addToCart(String username, Integer bookId, Integer quantity) throws SQLException {
+//		System.out.println("Adding to cart: username=" + username + ", bookId=" + bookId + ", quantity=" + quantity);
+//
+//		String checkSql = "SELECT id, quantity FROM ShoppingCart WHERE username = ? AND book_id = ?";
+//
+//		try (Connection conn = DBConnection.getUserConnection();
+//				PreparedStatement checkStmt = conn.prepareStatement(checkSql)) {
+//
+//			checkStmt.setString(1, username);
+//			checkStmt.setInt(2, bookId);
+//
+//			try (ResultSet rs = checkStmt.executeQuery()) {
+//				if (rs.next()) {
+//					// Item exists, update quantity
+//					int currentQuantity = rs.getInt("quantity");
+//					int newQuantity = currentQuantity + quantity;
+//
+//					String updateSql = "UPDATE ShoppingCart SET quantity = ? WHERE id = ?";
+//					try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
+//						updateStmt.setInt(1, newQuantity);
+//						updateStmt.setInt(2, rs.getInt("id"));
+//						updateStmt.executeUpdate();
+//					}
+//				} else {
+//					// Item doesn't exist, insert new
+//					String insertSql = """
+//							    INSERT INTO ShoppingCart (username, book_id, quantity, added_time)
+//							    VALUES (?, ?, ?, datetime('now'))
+//							""";
+//
+//					try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
+//						insertStmt.setString(1, username);
+//						insertStmt.setInt(2, bookId);
+//						insertStmt.setInt(3, quantity);
+//						insertStmt.executeUpdate();
+//					}
+//				}
+//			}
+//		}
+//	}
 
 	public void addToCart(String username, Integer bookId, Integer quantity) throws SQLException {
 		System.out.println("Adding to cart: username=" + username + ", bookId=" + bookId + ", quantity=" + quantity);
 
-		String checkSql = "SELECT id, quantity FROM ShoppingCart WHERE username = ? AND book_id = ?";
-
+		// First check if there are enough physical copies
+		String checkStockSql = "SELECT physical_copies FROM Books WHERE id = ?";
 		try (Connection conn = DBConnection.getUserConnection();
-				PreparedStatement checkStmt = conn.prepareStatement(checkSql)) {
+				PreparedStatement checkStockStmt = conn.prepareStatement(checkStockSql)) {
+
+			checkStockStmt.setInt(1, bookId);
+			ResultSet rs = checkStockStmt.executeQuery();
+
+			if (rs.next()) {
+				int physicalCopies = rs.getInt("physical_copies");
+				if (quantity > physicalCopies) {
+					throw new SQLException("Cannot add more books than physical copies available. "
+							+ "Available copies: " + physicalCopies);
+				}
+			} else {
+				throw new SQLException("Book not found");
+			}
+		}
+
+		// Then check if item already exists in cart
+		String checkCartSql = "SELECT id, quantity FROM ShoppingCart WHERE username = ? AND book_id = ?";
+		try (Connection conn = DBConnection.getUserConnection();
+				PreparedStatement checkStmt = conn.prepareStatement(checkCartSql)) {
 
 			checkStmt.setString(1, username);
 			checkStmt.setInt(2, bookId);
 
 			try (ResultSet rs = checkStmt.executeQuery()) {
 				if (rs.next()) {
-					// Item exists, update quantity
+					// Item exists, need to check if updated quantity exceeds physical copies
 					int currentQuantity = rs.getInt("quantity");
 					int newQuantity = currentQuantity + quantity;
 
-					String updateSql = "UPDATE ShoppingCart SET quantity = ? WHERE id = ?";
-					try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
-						updateStmt.setInt(1, newQuantity);
-						updateStmt.setInt(2, rs.getInt("id"));
-						updateStmt.executeUpdate();
+					// Check again with total quantity
+					try (PreparedStatement recheckStockStmt = conn.prepareStatement(checkStockSql)) {
+						recheckStockStmt.setInt(1, bookId);
+						ResultSet stockRs = recheckStockStmt.executeQuery();
+
+						if (stockRs.next()) {
+							int physicalCopies = stockRs.getInt("physical_copies");
+							if (newQuantity > physicalCopies) {
+								throw new SQLException("Total quantity would exceed available physical copies. "
+										+ "Available copies: " + physicalCopies + ", Attempted total: " + newQuantity);
+							}
+
+							// Update quantity if validation passes
+							String updateSql = "UPDATE ShoppingCart SET quantity = ? WHERE id = ?";
+							try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
+								updateStmt.setInt(1, newQuantity);
+								updateStmt.setInt(2, rs.getInt("id"));
+								updateStmt.executeUpdate();
+							}
+						}
 					}
 				} else {
 					// Item doesn't exist, insert new
 					String insertSql = """
-							    INSERT INTO ShoppingCart (username, book_id, quantity, added_time)
-							    VALUES (?, ?, ?, datetime('now'))
+							INSERT INTO ShoppingCart (username, book_id, quantity, added_time)
+							VALUES (?, ?, ?, datetime('now'))
 							""";
 
 					try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
@@ -144,7 +219,7 @@ public class CartDAO {
 	public boolean validateCartItems(String username, Connection conn) throws SQLException {
 		String sql = """
 				    SELECT sc.id, sc.book_id, sc.quantity,
-				           (b.physical_copies - b.sold_copies) as available,
+				           b.physical_copies,
 				           b.title
 				    FROM ShoppingCart sc
 				    JOIN Books b ON sc.book_id = b.id
@@ -157,7 +232,7 @@ public class CartDAO {
 
 			while (rs.next()) {
 				int quantity = rs.getInt("quantity");
-				int available = rs.getInt("available");
+				int available = rs.getInt("physical_copies");
 				String title = rs.getString("title");
 
 				if (quantity > available) {
@@ -169,85 +244,6 @@ public class CartDAO {
 		}
 		return true;
 	}
-//
-//    public void processCheckout(String username) throws SQLException {
-//        Connection conn = null;
-//        try {
-//            conn = DBConnection.getUserConnection();
-//            conn.setAutoCommit(false);  // Start transaction
-//
-//            // Validate availability
-//            if (!validateCartItems(username, conn)) {
-//                throw new SQLException("Some items are no longer available");
-//            }
-//
-//            // Get cart items
-//            List<ShoppingCartItem> items = getCartItems(username);
-//            BookDAO bookDAO = BookDAO.getInstance();
-//
-//            // Process each item
-//            for (ShoppingCartItem item : items) {
-//                Book book = bookDAO.getBookById(item.getBookId());
-//                double totalPrice = book.getPrices() * item.getQuantity();
-//
-//                // Create order
-//                String orderSql = """
-//                    INSERT INTO Orders (username, book_id, quantity, price, purchase_date)
-//                    VALUES (?, ?, ?, ?, datetime('now'))
-//                """;
-//                
-//                try (PreparedStatement pstmt = conn.prepareStatement(orderSql)) {
-//                    pstmt.setString(1, username);
-//                    pstmt.setInt(2, item.getBookId());
-//                    pstmt.setInt(3, item.getQuantity());
-//                    pstmt.setDouble(4, totalPrice);
-//                    pstmt.executeUpdate();
-//                }
-//
-//                // Update book stock
-//                String updateStockSql = """
-//                    UPDATE Books 
-//                    SET sold_copies = sold_copies + ? 
-//                    WHERE id = ?
-//                """;
-//                
-//                try (PreparedStatement pstmt = conn.prepareStatement(updateStockSql)) {
-//                    pstmt.setInt(1, item.getQuantity());
-//                    pstmt.setInt(2, item.getBookId());
-//                    pstmt.executeUpdate();
-//                }
-//            }
-//
-//            // Clear cart
-//            clearCart(username);
-//
-//            // Commit transaction
-//            conn.commit();
-//            System.out.println("Checkout completed successfully for user: " + username);
-//            
-//        } catch (Exception e) {
-//            System.out.println("Error during checkout: " + e.getMessage());
-//            // Rollback on error
-//            if (conn != null) {
-//                try {
-//                    conn.rollback();
-//                } catch (SQLException ex) {
-//                    ex.printStackTrace();
-//                }
-//            }
-//            throw e;
-//        } finally {
-//            // Reset auto-commit and close connection
-//            if (conn != null) {
-//                try {
-//                    conn.setAutoCommit(true);
-//                    conn.close();
-//                } catch (SQLException ex) {
-//                    ex.printStackTrace();
-//                }
-//            }
-//        }
-//    }
 
 	public void processCheckout(String username) throws SQLException {
 		Connection conn = null;
@@ -257,12 +253,12 @@ public class CartDAO {
 
 			// First validate availability
 			String validateSql = """
-					    SELECT sc.id, sc.book_id, sc.quantity,
-					           (b.physical_copies - b.sold_copies) as available,
-					           b.title, b.price
-					    FROM ShoppingCart sc
-					    JOIN books b ON sc.book_id = b.id
-					    WHERE sc.username = ?
+					SELECT sc.id, sc.book_id, sc.quantity,
+					       b.physical_copies,
+					       b.title, b.price
+					FROM ShoppingCart sc
+					JOIN Books b ON sc.book_id = b.id
+					WHERE sc.username = ?
 					""";
 
 			List<CheckoutItem> checkoutItems = new ArrayList<>();
@@ -273,7 +269,7 @@ public class CartDAO {
 
 				while (rs.next()) {
 					int quantity = rs.getInt("quantity");
-					int available = rs.getInt("available");
+					int available = rs.getInt("physical_copies");
 					String title = rs.getString("title");
 					int bookId = rs.getInt("book_id");
 					double price = rs.getDouble("price");
@@ -287,16 +283,21 @@ public class CartDAO {
 				}
 			}
 
-			// If validation passed, process orders
+			if (checkoutItems.isEmpty()) {
+				throw new SQLException("Shopping cart is empty");
+			}
+
+			// Create orders and update book stock
 			String orderSql = """
-					    INSERT INTO Orders (username, book_id, quantity, price, purchase_date)
-					    VALUES (?, ?, ?, ?, datetime('now'))
+					INSERT INTO Orders (username, book_id, quantity, price, purchase_date)
+					VALUES (?, ?, ?, ?, datetime('now'))
 					""";
 
 			String updateStockSql = """
-					    UPDATE books
-					    SET sold_copies = sold_copies + ?
-					    WHERE id = ?
+					UPDATE Books
+					SET physical_copies = physical_copies - ?,
+					    sold_copies = sold_copies + ?
+					WHERE id = ? AND physical_copies >= ?
 					""";
 
 			try (PreparedStatement orderStmt = conn.prepareStatement(orderSql);
@@ -308,20 +309,34 @@ public class CartDAO {
 					orderStmt.setInt(2, item.bookId);
 					orderStmt.setInt(3, item.quantity);
 					orderStmt.setDouble(4, item.totalPrice);
-					orderStmt.executeUpdate();
 
-					// Update stock
-					stockStmt.setInt(1, item.quantity);
-					stockStmt.setInt(2, item.bookId);
-					stockStmt.executeUpdate();
+					int orderResult = orderStmt.executeUpdate();
+					if (orderResult != 1) {
+						throw new SQLException("Failed to create order for book ID: " + item.bookId);
+					}
+
+					// Update book stock
+					stockStmt.setInt(1, item.quantity); // Decrease physical_copies
+					stockStmt.setInt(2, item.quantity); // Increase sold_copies
+					stockStmt.setInt(3, item.bookId);
+					stockStmt.setInt(4, item.quantity); // Check if enough physical copies
+
+					int stockResult = stockStmt.executeUpdate();
+					if (stockResult != 1) {
+						throw new SQLException("Failed to update stock for book ID: " + item.bookId
+								+ ". Insufficient physical copies.");
+					}
 				}
 			}
 
-			// Clear cart
+			// Clear user's cart
 			String clearCartSql = "DELETE FROM ShoppingCart WHERE username = ?";
 			try (PreparedStatement clearStmt = conn.prepareStatement(clearCartSql)) {
 				clearStmt.setString(1, username);
-				clearStmt.executeUpdate();
+				int clearResult = clearStmt.executeUpdate();
+				if (clearResult < 1) {
+					throw new SQLException("Failed to clear shopping cart");
+				}
 			}
 
 			// Commit all changes
@@ -333,7 +348,9 @@ public class CartDAO {
 			if (conn != null) {
 				try {
 					conn.rollback();
+					System.out.println("Transaction rolled back");
 				} catch (SQLException ex) {
+					System.err.println("Error during rollback: " + ex.getMessage());
 					ex.printStackTrace();
 				}
 			}
@@ -344,6 +361,7 @@ public class CartDAO {
 					conn.setAutoCommit(true);
 					conn.close();
 				} catch (SQLException ex) {
+					System.err.println("Error closing connection: " + ex.getMessage());
 					ex.printStackTrace();
 				}
 			}

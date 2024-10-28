@@ -33,15 +33,15 @@ public class BookDAO implements IBookDAO {
 
 	private void createBooksTable() {
 		String sql = """
-				    CREATE TABLE IF NOT EXISTS Books (
-				        id INTEGER PRIMARY KEY,
-				        title TEXT NOT NULL,
-				        author TEXT NOT NULL,
-				        physical_copies INTEGER NOT NULL,
-				        sold_copies INTEGER NOT NULL,
-				        price REAL NOT NULL,
-				        image_path TEXT);
-					""";
+				   CREATE TABLE IF NOT EXISTS Books (
+				       id INTEGER PRIMARY KEY,
+				       title TEXT NOT NULL,
+				       author TEXT NOT NULL,
+				       physical_copies INTEGER NOT NULL,
+				       sold_copies INTEGER NOT NULL,
+				       price REAL NOT NULL,
+				       image_path TEXT);
+				""";
 
 		try (Connection conn = DBConnection.getBookConnection(); Statement stmt = conn.createStatement()) {
 			stmt.execute(sql);
@@ -256,17 +256,14 @@ public class BookDAO implements IBookDAO {
 	}
 
 	public boolean checkAvailability(Integer bookId, Integer requestedQuantity) throws SQLException {
-		String sql = """
-				    SELECT (physical_copies - sold_copies) as available
-				    FROM Books WHERE id = ?
-				""";
+		String sql = "SELECT physical_copies FROM Books WHERE id = ?";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setInt(1, bookId);
 			ResultSet rs = pstmt.executeQuery();
 
 			if (rs.next()) {
-				int available = rs.getInt("available");
+				int available = rs.getInt("physical_copies");
 				return available >= requestedQuantity;
 			}
 		}
@@ -275,15 +272,22 @@ public class BookDAO implements IBookDAO {
 
 	public void updateStock(Integer bookId, Integer quantity) throws SQLException {
 		String sql = """
-				    UPDATE Books
-				    SET sold_copies = sold_copies + ?
-				    WHERE id = ?
+				UPDATE Books
+				SET physical_copies = physical_copies - ?,
+				    sold_copies = sold_copies + ?
+				WHERE id = ? AND physical_copies >= ?
 				""";
 
 		try (Connection conn = DBConnection.getBookConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setInt(1, quantity);
-			pstmt.setInt(2, bookId);
-			pstmt.executeUpdate();
+			pstmt.setInt(2, quantity);
+			pstmt.setInt(3, bookId);
+			pstmt.setInt(4, quantity); // Đảm bảo có đủ sách trong kho
+
+			int rowsAffected = pstmt.executeUpdate();
+			if (rowsAffected != 1) {
+				throw new SQLException("Failed to update book stock: insufficient physical copies");
+			}
 		}
 	}
 }

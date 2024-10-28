@@ -328,17 +328,78 @@ public class DashboardController implements Initializable {
 					return;
 				}
 
+				// Process checkout
 				cartDAO.processCheckout(currentUser.getUsername());
 				loadCartItems();
 				updateTotalPrice();
-				AlertUtil.showSuccess("Payment successful!");
+
+				// Ask user if they want to export invoice
+				Alert invoiceAlert = new Alert(Alert.AlertType.CONFIRMATION);
+				invoiceAlert.setTitle("Export Invoice");
+				invoiceAlert.setHeaderText("Payment successful!");
+				invoiceAlert.setContentText("Would you like to export the invoice?");
+
+				if (invoiceAlert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+					exportInvoice();
+				} else {
+					AlertUtil.showSuccess("Payment successful!");
+				}
 			}
 		} catch (SQLException e) {
 			AlertUtil.showError("Database error during checkout: " + e.getMessage());
-			e.printStackTrace(); // Log for debugging
+			e.printStackTrace();
 		} catch (Exception e) {
 			AlertUtil.showError("An unexpected error occurred: " + e.getMessage());
-			e.printStackTrace(); // Log for debugging
+			e.printStackTrace();
+		}
+	}
+
+	private void exportInvoice() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Save Invoice");
+		fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+		fileChooser.setInitialFileName(
+				"invoice_" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".csv");
+
+		File file = fileChooser.showSaveDialog(exportBtn.getScene().getWindow());
+		if (file != null) {
+			try {
+				List<Order> recentOrders = OrderDAO.getInstance().getRecentOrders(currentUser.getUsername());
+				if (recentOrders.isEmpty()) {
+					AlertUtil.showError("No recent orders found");
+					return;
+				}
+
+				try (PrintWriter writer = new PrintWriter(file)) {
+					// Write header
+					writer.println("Invoice");
+					writer.println(
+							"Date: " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+					writer.println("Customer: " + currentUser.getFirstName() + " " + currentUser.getLastName());
+					writer.println();
+					writer.println("Book Title,Author,Quantity,Price,Total");
+
+					double grandTotal = 0;
+
+					// Write order details
+					for (Order order : recentOrders) {
+						Book book = BookDAO.getInstance().getBookById(order.getBookId());
+						double total = order.getPrice() * order.getQuantity();
+						grandTotal += total;
+
+						writer.println(String.format("\"%s\",\"%s\",%d,%.2f,%.2f", book.getTitle(), book.getAuthor(),
+								order.getQuantity(), order.getPrice(), total));
+					}
+
+					// Write totals
+					writer.println();
+					writer.println("Grand Total:,,,," + String.format("%.2f", grandTotal));
+				}
+
+				AlertUtil.showSuccess("Invoice exported successfully!");
+			} catch (IOException | SQLException e) {
+				AlertUtil.showError("Error exporting invoice: " + e.getMessage());
+			}
 		}
 	}
 
@@ -463,32 +524,47 @@ public class DashboardController implements Initializable {
 
 	@FXML
 	private void handleExportOrders() {
-		FileChooser fileChooser = new FileChooser();
-		fileChooser.setTitle("Export Orders");
-		fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
-
-		File file = fileChooser.showSaveDialog(exportBtn.getScene().getWindow());
-		if (file != null) {
-			try (PrintWriter writer = new PrintWriter(file)) {
-				writer.println("Order Number,Date,Total Price,Books,Quantities");
-
-				List<Order> orders = OrderDAO.getInstance().getAllOrders().stream()
-						.filter(order -> order.getUsername().equals(currentUser.getUsername()))
-						.sorted((o1, o2) -> o2.getPurchaseDate().compareTo(o1.getPurchaseDate()))
-						.collect(Collectors.toList());
-
-				for (Order order : orders) {
-					Book book = BookDAO.getInstance().getBookById(order.getBookId());
-					String line = String.format("%d,%s,$%.2f,%s,%d", order.getId(),
-							order.getPurchaseDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")),
-							order.getPrice(), book.getTitle(), order.getQuantity());
-					writer.println(line);
-				}
-
-				AlertUtil.showSuccess("Orders exported successfully!");
-			} catch (IOException | SQLException e) {
-				AlertUtil.showError("Error exporting orders: " + e.getMessage());
+		try {
+			// Check if there are items in cart
+			List<ShoppingCartItem> cartItems = cartDAO.getCartItems(currentUser.getUsername());
+			if (!cartItems.isEmpty()) {
+				AlertUtil.showError("Please complete the payment before exporting the invoice.");
+				return;
 			}
+
+			// Proceed with export
+			FileChooser fileChooser = new FileChooser();
+			fileChooser.setTitle("Export Orders");
+			fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+			fileChooser.setInitialFileName(
+					"orders_" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".csv");
+
+			File file = fileChooser.showSaveDialog(exportBtn.getScene().getWindow());
+			if (file != null) {
+				try (PrintWriter writer = new PrintWriter(file)) {
+					writer.println("Order History");
+					writer.println("Customer: " + currentUser.getFirstName() + " " + currentUser.getLastName());
+					writer.println();
+					writer.println("Order Number,Date,Book Title,Author,Quantity,Price,Total");
+
+					List<Order> orders = OrderDAO.getInstance().getAllOrders().stream()
+							.filter(order -> order.getUsername().equals(currentUser.getUsername()))
+							.sorted((o1, o2) -> o2.getPurchaseDate().compareTo(o1.getPurchaseDate()))
+							.collect(Collectors.toList());
+
+					for (Order order : orders) {
+						Book book = BookDAO.getInstance().getBookById(order.getBookId());
+						double total = order.getPrice() * order.getQuantity();
+
+						writer.println(String.format("%d,%s,\"%s\",\"%s\",%d,%.2f,%.2f", order.getId(),
+								order.getPurchaseDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")),
+								book.getTitle(), book.getAuthor(), order.getQuantity(), order.getPrice(), total));
+					}
+				}
+				AlertUtil.showSuccess("Orders history exported successfully!");
+			}
+		} catch (IOException | SQLException e) {
+			AlertUtil.showError("Error exporting orders: " + e.getMessage());
 		}
 	}
 

@@ -67,4 +67,30 @@ public class OrderDAO {
 			return 0.0;
 		}
 	}
+
+	public List<Order> getRecentOrders(String username) throws SQLException {
+		List<Order> orders = new ArrayList<>();
+		String sql = """
+				    SELECT o.*, u.firstName, u.lastName
+				    FROM Orders o
+				    JOIN Users u ON o.username = u.username
+				    WHERE o.username = ? AND
+				          o.purchase_date >= datetime('now', '-1 minute')
+				    ORDER BY o.purchase_date DESC
+				""";
+
+		try (Connection conn = DBConnection.getUserConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+			pstmt.setString(1, username);
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				String customerName = rs.getString("firstName") + " " + rs.getString("lastName");
+				orders.add(new Order(rs.getInt("id"), rs.getString("username"), customerName, rs.getInt("book_id"),
+						rs.getInt("quantity"), rs.getDouble("price"),
+						rs.getTimestamp("purchase_date").toLocalDateTime()));
+			}
+		}
+		return orders;
+	}
 }

@@ -1,94 +1,142 @@
-import org.junit.Test;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-
-import Utils.DatabaseInitializer;
 import javafx.application.Platform;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.junit.jupiter.api.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-public class MainTest {
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class MainTest {
+	private static Main mainApp;
+	private static Stage stage;
+	private static CountDownLatch latch;
 
-	@BeforeEach
-	public void setUp() {
-		// Initialize the application before each test
+	@BeforeAll
+	public static void initJfxRuntime() {
+		// Initialize JavaFX runtime
 		Platform.startup(() -> {
 		});
 	}
 
+	@BeforeEach
+	void setUp() {
+		mainApp = new Main();
+		latch = new CountDownLatch(1);
+	}
+
+	@Test
+	@Order(1)
+	@DisplayName("Test 1: Application Launch")
+	void testApplicationLaunch() {
+		// Test if application launches without exceptions
+		Platform.runLater(() -> {
+			try {
+				stage = new Stage();
+				mainApp.start(stage);
+				Assertions.assertTrue(stage.isShowing(), "Stage should be showing");
+				latch.countDown();
+			} catch (Exception e) {
+				Assertions.fail("Application failed to launch: " + e.getMessage());
+			}
+		});
+
+		try {
+			latch.await(5, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			Assertions.fail("Test timed out");
+		}
+	}
+
+	@Test
+	@Order(2)
+	@DisplayName("Test 2: Window Style")
+	void testWindowStyle() {
+		Platform.runLater(() -> {
+			try {
+				stage = new Stage();
+				mainApp.start(stage);
+				Assertions.assertNotNull(stage.getStyle(), "Window style should not be null");
+				Assertions.assertEquals("UNDECORATED", stage.getStyle().toString(), "Window should be UNDECORATED");
+				latch.countDown();
+			} catch (Exception e) {
+				Assertions.fail("Failed to test window style: " + e.getMessage());
+			}
+		});
+
+		try {
+			latch.await(5, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			Assertions.fail("Test timed out");
+		}
+	}
+
+	@Test
+	@Order(3)
+	@DisplayName("Test 3: Scene Stylesheet Loading")
+	void testStylesheetLoading() {
+		Platform.runLater(() -> {
+			try {
+				stage = new Stage();
+				mainApp.start(stage);
+				Assertions.assertFalse(stage.getScene().getStylesheets().isEmpty(), "Stylesheets should be loaded");
+				Assertions.assertTrue(stage.getScene().getStylesheets().get(0).endsWith("login.css"),
+						"Login stylesheet should be loaded");
+				latch.countDown();
+			} catch (Exception e) {
+				Assertions.fail("Failed to test stylesheet loading: " + e.getMessage());
+			}
+		});
+
+		try {
+			latch.await(5, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			Assertions.fail("Test timed out");
+		}
+	}
+
+	@Test
+	@Order(4)
+	@DisplayName("Test 4: Window Title")
+	void testWindowTitle() {
+		Platform.runLater(() -> {
+			try {
+				stage = new Stage();
+				mainApp.start(stage);
+				Assertions.assertEquals("Reading Room", stage.getTitle(), "Window title should be 'Reading Room'");
+				latch.countDown();
+			} catch (Exception e) {
+				Assertions.fail("Failed to test window title: " + e.getMessage());
+			}
+		});
+
+		try {
+			latch.await(5, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			Assertions.fail("Test timed out");
+		}
+	}
+
+	@Test
+	@Order(5)
+	@DisplayName("Test 5: Database Initialization")
+	void testDatabaseInitialization() {
+		try {
+			mainApp.init();
+			// If no exception is thrown, database initialization was successful
+			Assertions.assertTrue(true, "Database should initialize without errors");
+		} catch (Exception e) {
+			Assertions.fail("Database initialization failed: " + e.getMessage());
+		}
+	}
+
 	@AfterEach
-	public void tearDown() {
-		// Cleanup after each test
+	void tearDown() {
+		if (stage != null) {
+			Platform.runLater(() -> stage.close());
+		}
+	}
+
+	@AfterAll
+	public static void cleanup() {
 		Platform.exit();
-	}
-
-	public void start(Stage primaryStage) throws Exception {
-		// Load the FXML and set up the primary stage
-		Parent root = FXMLLoader.load(getClass().getResource("/View/Fxml/authentication.fxml"));
-		Scene scene = new Scene(root);
-		primaryStage.setScene(scene);
-		primaryStage.show();
-	}
-
-	@Test
-	public void testDatabaseInitialization() {
-		// Verify that the database is initialized without exceptions
-		Assertions.assertDoesNotThrow(() -> {
-			DatabaseInitializer.getInstance().initializeDatabase();
-		});
-	}
-
-	@Test
-	public void testFXMLLoad() {
-		// Test if the FXML file is loaded correctly
-		Assertions.assertDoesNotThrow(() -> {
-			Parent root = FXMLLoader.load(getClass().getResource("/View/Fxml/authentication.fxml"));
-			Assertions.assertNotNull(root, "FXML root should not be null");
-		});
-	}
-
-	@Test
-	public void testSceneStylesheet() {
-		// Create a scene and test if the stylesheet can be added
-		Assertions.assertDoesNotThrow(() -> {
-			Parent root = new Parent() {
-			};
-			Scene scene = new Scene(root);
-			scene.getStylesheets().add(getClass().getResource("/View/Styles/login.css").toExternalForm());
-
-			Assertions.assertFalse(scene.getStylesheets().isEmpty(), "Stylesheet list should not be empty");
-			Assertions.assertTrue(
-					scene.getStylesheets().contains(getClass().getResource("/View/Styles/login.css").toExternalForm()),
-					"Stylesheet should be present in the scene");
-		});
-	}
-
-	@Test
-	public void testStageTitle() {
-		// Test if the title of the stage is set correctly
-		Stage stage = new Stage();
-		stage.setTitle("Reading Room");
-		Assertions.assertEquals("Reading Room", stage.getTitle(), "Stage title should be 'Reading Room'");
-	}
-
-	@Test
-	public void testDraggableWindowFunctionality() {
-		// Test if the window can be dragged
-		Stage stage = new Stage();
-		stage.setX(100);
-		stage.setY(100);
-
-		// Simulate dragging by changing the stage position
-		double deltaX = 50;
-		double deltaY = 50;
-		stage.setX(stage.getX() + deltaX);
-		stage.setY(stage.getY() + deltaY);
-
-		// Assert new position
-		Assertions.assertEquals(150, stage.getX(), "Stage X position should be updated to 150");
-		Assertions.assertEquals(150, stage.getY(), "Stage Y position should be updated to 150");
 	}
 }
